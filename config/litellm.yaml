@@ -1,0 +1,32 @@
+model_list:
+  - model_name: propio
+    litellm_params:
+      model: openai/qwen3:1.7b-fp16
+      api_base: os.environ/PROPIO_API_BASE
+      api_key: sin-clave
+      # Apaga el razonamiento igual en vLLM y en Ollama.
+      extra_body:
+        reasoning_effort: none
+
+  - model_name: externo
+    litellm_params:
+      model: os.environ/EXTERNO_MODELO
+      api_base: os.environ/EXTERNO_API_BASE
+      api_key: os.environ/EXTERNO_API_KEY
+
+# LiteLLM trata por separado estos tres tipos de fallo. Los tres van de externo
+# a propio. No añadas aquí "propio" como origen ni default_fallbacks: una alerta
+# privada acabaría fuera si el motor local se cae.
+router_settings:
+  fallbacks:
+    - externo: [propio]
+  context_window_fallbacks:
+    - externo: [propio]
+  content_policy_fallbacks:
+    - externo: [propio]
+  num_retries: 1
+  timeout: 120
+  disable_cooldowns: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

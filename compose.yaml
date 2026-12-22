@@ -1,0 +1,120 @@
+# Los dos motores no caben a la vez en 6 GB. Cada escenario es un perfil y se
+# arranca con "uv run python -m medicion.motor", que para antes el anterior.
+# Todos responden en el mismo puerto y con el mismo nombre de modelo.
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+x-ollama: &ollama
+  <<: *gpu
+  image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+  ports:
+    - "127.0.0.1:8000:8000"
+  volumes:
+    - ollama-modelos:/root/.ollama
+  networks:
+    default:
+      aliases: [motor]
+  healthcheck:
+    test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:8000 ollama list"]
+    interval: 5s
+    timeout: 5s
+    retries: 24
+
+services:
+  ollama-defecto:
+    <<: *ollama
+    profiles: [ollama-defecto]
+    environment:
+      OLLAMA_HOST: "0.0.0.0:8000"
+      OLLAMA_NO_CLOUD: "1"
+
+  ollama-paralelo:
+    <<: *ollama
+    profiles: [ollama-paralelo]
+    environment:
+      OLLAMA_HOST: "0.0.0.0:8000"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: "${OLLAMA_PARALELO:-8}"
+      OLLAMA_CONTEXT_LENGTH: "${OLLAMA_CONTEXTO:-2048}"
+
+  vllm:
+    <<: *gpu
+    image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+    profiles: [vllm]
+    # 1879048192 bytes son 16.384 tokens de memoria KV, lo mismo que 8 huecos
+    # de 2048 tokens en Ollama. El cálculo está en docs/spec.md.
+    command:
+      - Qwen/Qwen3-1.7B
+      - --revision=70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+      - --tokenizer-revision=70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+      - --served-model-name=qwen3:1.7b-fp16
+      - --dtype=float16
+      - --max-model-len=2048
+      - --max-num-seqs=32
+      - --kv-cache-memory-bytes=1879048192
+      - --default-chat-template-kwargs={"enable_thinking":false}
+      - --port=8000
+    environment:
+      VLLM_NO_USAGE_STATS: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - hf-modelos:/root/.cache/huggingface
+      - vllm-cache:/root/.cache/vllm
+    shm_size: 2gb
+    networks:
+      default:
+        aliases: [motor]
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      # La primera vez descarga el modelo y compila, así que tarda.
+      start_period: 1200s
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.114.2@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3
+    profiles: [pasarela]
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY:-}"
+      LITELLM_TELEMETRY_DISABLED: "true"
+      PROPIO_API_BASE: http://motor:8000/v1
+      # Sin configurar, la ruta externa apunta a un puerto cerrado.
+      EXTERNO_MODELO: "${EXTERNO_MODELO:-openai/sin-configurar}"
+      EXTERNO_API_BASE: "${EXTERNO_API_BASE:-http://127.0.0.1:9/v1}"
+      EXTERNO_API_KEY: "${EXTERNO_API_KEY:-sin-clave}"
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./config/litellm.yaml:/app/config.yaml:ro
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=4)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+volumes:
+  ollama-modelos:
+  hf-modelos:
+  vllm-cache:
