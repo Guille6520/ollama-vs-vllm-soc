@@ -59,7 +59,7 @@ def tabla(cabecera: list[str], filas: list[list[str]]) -> str:
     return "\n".join(f"| {' | '.join(linea)} |" for linea in lineas)
 
 
-def bloque_respuesta(carga: dict, compacto: dict) -> str:
+def bloque_respuesta(carga: dict, compacto: dict, aciertos: dict) -> str:
     vllm, ollama = carga["vllm"], carga["ollama-paralelo"]
     cumplen = [n for n in CARGAS if compensa(compacto[n], ollama[n])]
     desde = cumplen[0]
@@ -67,6 +67,8 @@ def bloque_respuesta(carga: dict, compacto: dict) -> str:
         compensa(vllm[n], ollama[n]) for n in CARGAS
     ):
         raise RuntimeError("Los resultados han cambiado: hay que reescribir la respuesta")
+    sin, con = aciertos["vLLM"], aciertos["vLLM con JSON compacto"]
+    tokens = compacto[desde]["tokens_por_s"] / ollama[desde]["tokens_por_s"]
     return (
         f"**En mi portátil, vLLM compensa a partir de {desde} peticiones a la vez, y solo "
         f"activando su JSON compacto: atendió {veces(compacto[desde], ollama[desde])} veces las "
@@ -75,7 +77,13 @@ def bloque_respuesta(carga: dict, compacto: dict) -> str:
         f"Sin el JSON compacto, vLLM también fue más rápido con 32 a la vez "
         f"({veces(vllm[32], ollama[32])} veces), pero falló {fallos(vllm[32])} de "
         f"{vllm[32]['peticiones']} respuestas y Ollama falló {fallos(ollama[32])}. "
-        f"Según la regla que fijé antes de medir, eso es un no."
+        f"Según la regla que fijé antes de medir, eso es un no.\n\n"
+        f"Dos avisos antes de quedarse con el titular:\n\n"
+        f"- Con JSON compacto el modelo acertó la gravedad en {con['aciertos_gravedad']} de "
+        f"{con['alertas']} alertas, y sin él en {sin['aciertos_gravedad']}. Con tan pocas "
+        f"alertas no sé si es casualidad.\n"
+        f"- Con {desde} peticiones la ventaja va justa. Si cuento tokens en vez de peticiones es "
+        f"de {numero(tokens, 2)} veces, y mi mínimo era {numero(VECES_MINIMO)}."
     )
 
 
@@ -289,7 +297,7 @@ def bloques(resultados: Path) -> dict[str, str]:
         "resumen"
     ]
     return {
-        "respuesta": bloque_respuesta(carga, compacto),
+        "respuesta": bloque_respuesta(carga, compacto, aciertos),
         "velocidad": bloque_velocidad(carga),
         "regla": bloque_regla(carga, compacto),
         "aciertos": bloque_aciertos(aciertos),

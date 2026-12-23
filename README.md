@@ -12,6 +12,11 @@ El caso práctico es clasificar alertas de seguridad de un SOC: llegan a ráfaga
 **En mi portátil, vLLM compensa a partir de 16 peticiones a la vez, y solo activando su JSON compacto: atendió 1,6 veces las peticiones de Ollama bien configurado, y 2,2 con 32. Con 8 o menos me quedaría con Ollama, que es más sencillo.**
 
 Sin el JSON compacto, vLLM también fue más rápido con 32 a la vez (1,9 veces), pero falló 8 de 480 respuestas y Ollama falló 0. Según la regla que fijé antes de medir, eso es un no.
+
+Dos avisos antes de quedarse con el titular:
+
+- Con JSON compacto el modelo acertó la gravedad en 15 de 40 alertas, y sin él en 17. Con tan pocas alertas no sé si es casualidad.
+- Con 16 peticiones la ventaja va justa. Si cuento tokens en vez de peticiones es de 1,52 veces, y mi mínimo era 1,5.
 <!-- /respuesta -->
 
 ![Peticiones por segundo de cada motor de 1 a 32 peticiones a la vez](docs/peticiones_por_segundo.svg)
@@ -21,7 +26,7 @@ La regla la fijé antes de medir. vLLM compensa en un nivel de carga si no da m�
 - atiende al menos 1,5 veces las peticiones por segundo de Ollama, sin empeorar la latencia p95;
 - mantiene la latencia p95 en 10 segundos o menos y Ollama no.
 
-¿Compensa? «Veces» compara las peticiones por segundo con las de Ollama con paralelismo:
+La tabla dice si compensa en cada carga. «1,5 veces» significa que vLLM atendió 1,5 veces las peticiones por segundo de Ollama con paralelismo:
 
 <!-- regla -->
 | Peticiones a la vez | vLLM | vLLM con JSON compacto |
@@ -63,7 +68,7 @@ El JSON compacto también acorta las respuestas, y eso ayuda a vLLM. Si en vez d
 | 32 | vLLM | 12,51 | 2,1 s | 2,6 s | 0,47 s | 8 de 480 |
 <!-- /velocidad -->
 
-La latencia p95 es el tiempo que no supera el 95 % de las peticiones. Cada fila junta tres repeticiones.
+La latencia p95 es el tiempo que no supera el 95 % de las peticiones. Cada fila junta tres repeticiones. Las latencias salen solo de las respuestas correctas, así que hay que leerlas junto a los fallos.
 
 ### Aciertos
 
@@ -76,7 +81,7 @@ La latencia p95 es el tiempo que no supera el 95 % de las peticiones. Cada fila 
 | vLLM con JSON compacto | 18 de 40 | 15 de 40 | **9 de 19** |
 <!-- /aciertos -->
 
-**Este clasificador no serviría para un SOC real.** Se le escapan demasiadas alertas graves con cualquiera de los dos motores, porque el modelo es muy pequeño y suele quedarse corto con la gravedad. Cambiar de motor mejora la velocidad, no los aciertos.
+**Este clasificador no serviría para un SOC real, y no era el objetivo.** Quería comparar motores, así que elegí un modelo pequeño que cupiera sin comprimir en 6 GB. A cambio, se le escapan demasiadas alertas graves con cualquiera de los dos, porque suele quedarse corto con la gravedad. Para usarlo de verdad haría falta un modelo mejor y volver a medir.
 
 Con 40 alertas, una o dos de diferencia entre motores no demuestran que uno acierte más.
 
@@ -106,7 +111,7 @@ respuesta -> validación con Pydantic -> regla de revisión -> resultado
 
 **El modelo no decide qué revisa una persona.** Lo decide el código si la gravedad es alta o crítica, si la respuesta no es válida o si el texto parece dar instrucciones al modelo.
 
-**La comparación intenta ser justa.** Los dos motores usan Qwen3 1.7B en FP16, sin razonamiento, con la misma memoria KV y las mismas peticiones. Comparo vLLM con Ollama configurado para atender varias peticiones a la vez, no solo con su configuración por defecto.
+**Los dos motores compiten en las mismas condiciones.** Usan Qwen3 1.7B en FP16 (16 bits por parámetro, sin comprimir), sin razonamiento, con las mismas peticiones y la misma memoria KV, que es donde el modelo guarda lo que lleva leído y escrito de cada petición. Comparo vLLM con Ollama configurado para atender varias peticiones a la vez, no solo con su configuración por defecto.
 
 ## Cómo ejecutarlo
 
@@ -147,11 +152,13 @@ Cada medición guarda un JSON en `resultados/` con el hardware, las versiones y 
 - Limité a propósito la memoria de vLLM para que tuviera la misma que Ollama. No es como se suele usar, aunque en las muestras no pasó de la mitad de esa memoria.
 - Ollama añade `/no_think` a cada petición para apagar el razonamiento. Son 4 tokens más que en vLLM, cerca de un 1 %.
 - El Ollama por defecto lleva la caché en RAM encendida, porque así viene.
+- Todas las peticiones empiezan con las mismas instrucciones. vLLM las guarda una vez y las comparte; Ollama las repite en cada petición. Con textos sin un comienzo común, la ventaja de vLLM podría ser menor. No lo he medido.
+- Mantuve siempre el mismo número de peticiones en marcha. En un SOC llegan a ráfagas, y eso no lo he simulado.
 - Entre 8 y 16 peticiones a la vez no medí, así que el punto exacto puede estar en medio.
 - Cada escenario se midió en una sola sesión, con tres repeticiones seguidas. En otra sesión las cifras pueden variar algo.
 - Con 40 alertas se ven problemas claros, pero no se demuestra que el clasificador sea fiable.
 - El detector de inyecciones es una lista de patrones. Una de las seis alertas con inyección está escrita como un comentario normal y no la reconoce. No he añadido un patrón para ella porque sería ajustarlo a mis propios ejemplos.
-- El detector de datos sensibles busca formatos conocidos. No reconoce, por ejemplo, nombres de personas.
+- El detector de datos sensibles busca formatos conocidos: IP, correos, DNI y NIE, claves y equipos internos. No reconoce nombres de personas, teléfonos, cuentas bancarias, tarjetas ni datos disfrazados, como `ana (at) example.com`. Por eso la alerta también tiene que estar marcada como pública.
 - La política de datos se aplica antes de LiteLLM. Quien tenga la clave de la pasarela podría saltársela; en una empresa la pondría también dentro.
 
 ## Qué no funcionó
@@ -166,7 +173,7 @@ Cada medición guarda un JSON en `resultados/` con el hardware, las versiones y 
 Pensé que a Ollama lo frenaba tener que seguir el esquema JSON. Lo medí sin esquema, con 32 a la vez y contando todas las respuestas: Ollama procesó 6,9 por segundo y vLLM 13,6. La diferencia no viene de ahí.
 <!-- /esquema -->
 
-Estas son las configuraciones de Ollama que probé con 32 peticiones a la vez. Me quedé con la que más atendía:
+Estas son las configuraciones de Ollama que probé con 32 peticiones a la vez. Un hueco es el sitio que Ollama reserva para atender una petición. Me quedé con la que más atendía:
 
 <!-- ajuste -->
 | Huecos | Tokens por hueco | Memoria | Peticiones/s | Latencia p95 |
@@ -186,3 +193,7 @@ Python 3.11, Pydantic, httpx, vLLM 0.35.0, Ollama 0.40.25, LiteLLM 1.114.2, Dock
 
 - [Especificación](docs/spec.md), con el cálculo de memoria y el método de medida.
 - [Decisiones](docs/decisiones), con las alternativas que descarté y el motivo.
+
+## Licencia
+
+[MIT](LICENSE).

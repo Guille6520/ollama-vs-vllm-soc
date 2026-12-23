@@ -12,7 +12,7 @@ El registro de Linux lo explica: el proceso había llegado a unos 7 GB de RAM y 
 
 - **Dejar el resultado con la caída.** Es real, pero mide la falta de RAM de mi portátil y no la capacidad del motor.
 - **Dar más RAM a Docker.** Cambia un ajuste de todo el equipo, que solo tiene 16 GB.
-- **Poner un límite menor.** Evita la caída, pero sigue gastando tiempo en copias que no sirven: cada petición lleva una referencia distinta y su texto no se repite.
+- **Poner un límite menor.** Evita la caída, pero sigue gastando tiempo en copias que no sirven: cada petición lleva una referencia distinta y el texto de la alerta no se repite.
 - **Apagarla.**
 
 ## Decisión

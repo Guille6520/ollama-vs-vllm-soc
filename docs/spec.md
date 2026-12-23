@@ -2,6 +2,8 @@
 
 Estado: aprobada. Fecha: 22-12-2026.
 
+Este es el plan que escribí antes de empezar, por eso habla en futuro. Lo que cambió después está marcado en su sitio y explicado en las decisiones [0007](decisiones/0007-bajar-el-presupuesto-kv.md) a [0010](decisiones/0010-compartir-la-memoria-kv.md).
+
 ## 1. La pregunta
 
 Una empresa sirve su propio modelo con Ollama y se plantea cambiar a vLLM. Quiero saber, con mediciones, a partir de qué carga le compensa.
@@ -89,7 +91,7 @@ Doy a los dos motores **el mismo presupuesto de memoria KV: 16.384 tokens (1792 
 - Ollama la divide en huecos de tamaño fijo, por ejemplo 8 de 2048 tokens.
 - vLLM la reparte en bloques según lo que ocupa cada petición. Si las alertas gastan bastante menos de 2048 tokens, cabrán más de 8 a la vez. Las que no quepan esperarán.
 
-**Cambio tras el primer arranque:** con 16.384 tokens Ollama dejaba parte del modelo en la CPU, así que mido con 12.288 en los dos. Los detalles están en la [decisión 0007](decisiones/0007-bajar-el-presupuesto-kv.md). La tabla de abajo ya lleva las cifras nuevas.
+**Cambio tras el primer arranque:** con 16.384 tokens Ollama dejaba parte del modelo en la CPU, así que mido con 12.288 en los dos. Los detalles están en la [decisión 0007](decisiones/0007-bajar-el-presupuesto-kv.md). La tabla de la sección 5 ya lleva las cifras nuevas.
 
 El plan era este: si no arranca, bajo el presupuesto a 12.288 tokens **en los dos** y lo dejo documentado. Si tampoco cabe, paro y lo consulto antes de cambiar de modelo o de precisión.
 
@@ -130,7 +132,7 @@ Todo va a "propio" salvo que se cumplan **las tres** condiciones:
 2. la alerta está marcada como pública;
 3. no se detectan datos sensibles.
 
-Busco IP (v4 y v6), correos, DNI y NIE, tokens y claves, y nombres de equipos internos según una lista de patrones configurable. Ante la duda, la alerta se queda dentro. Por ejemplo, un DNI con la letra mal también cuenta como DNI.
+Busco IP (v4 y v6), correos, DNI y NIE, tokens y claves, y nombres de equipos internos según una lista de patrones configurable. Ante la duda, la alerta se queda dentro. Por ejemplo, un DNI con la letra mal también cuenta como DNI. Si el texto pasa de 4000 caracteres no lo analizo y se queda dentro.
 
 La política es una función de Python sin dependencias, que decide el nombre de la ruta antes de llamar a LiteLLM. LiteLLM se encarga de los reintentos y del paso de "externo" a "propio".
 
