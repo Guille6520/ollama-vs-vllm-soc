@@ -99,6 +99,18 @@ services:
   litellm:
     image: ghcr.io/berriai/litellm:v1.114.2@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3
     profiles: [pasarela]
+    # Sin clave no arranca. Se comprueba aquí y no con ":?" porque Compose exigiría
+    # la clave también para medir los motores, que no la usan.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        if [ -z "$$LITELLM_MASTER_KEY" ]; then
+          echo "Falta LITELLM_MASTER_KEY en .env" >&2
+          exit 1
+        fi
+        exec /app/docker-entrypoint.sh "$$@"
+      - litellm
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
       LITELLM_MASTER_KEY: "${LITELLM_MASTER_KEY:-}"
