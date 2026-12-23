@@ -1,6 +1,6 @@
 # 0002. La misma memoria KV para los dos
 
-Fecha: 22-12-2026. Estado: aceptada, pendiente de comprobar en el arranque real.
+Fecha: 22-12-2026. Estado: sigue en pie, pero la cifra la cambia la [0007](0007-bajar-el-presupuesto-kv.md).
 
 ## Contexto
 

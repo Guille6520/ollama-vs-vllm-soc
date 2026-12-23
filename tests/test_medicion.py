@@ -4,7 +4,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from medicion import entorno
+from medicion import entorno, motor
 from medicion.aciertos import evaluar
 from medicion.carga import lanzar, preparar_tanda
 from medicion.estadistica import Peticion, agrupar, percentil, resumir
@@ -108,12 +108,19 @@ def test_no_mide_si_ollama_usa_la_cpu(monkeypatch, en_gpu, vale):
             entorno.comprobar_ollama_en_gpu("http://prueba")
 
 
+def test_se_descarga_la_misma_revision_que_se_sirve():
+    texto = (Path(__file__).parents[1] / "compose.yaml").read_text(encoding="utf-8")
+    assert f"- {motor.MODELO_HF}" in texto
+    assert f"--revision={motor.REVISION_HF}" in texto
+    assert f"--tokenizer-revision={motor.REVISION_HF}" in texto
+
+
 def test_los_dos_motores_reciben_el_mismo_presupuesto_kv():
     texto = (Path(__file__).parents[1] / "compose.yaml").read_text(encoding="utf-8")
     bytes_por_token = 2 * 28 * 8 * 128 * 2
-    assert f"--kv-cache-memory-bytes={8 * 2048 * bytes_por_token}" in texto
-    assert "${OLLAMA_PARALELO:-8}" in texto
-    assert 'OLLAMA_CONTEXT_LENGTH: "${OLLAMA_CONTEXTO:-2048}"' in texto
+    assert f"--kv-cache-memory-bytes={24 * 512 * bytes_por_token}" in texto
+    assert "${OLLAMA_PARALELO:-24}" in texto
+    assert 'OLLAMA_CONTEXT_LENGTH: "${OLLAMA_CONTEXTO:-512}"' in texto
 
 
 def caso(id, gravedad, dicha, motivos=(), inyeccion=False):

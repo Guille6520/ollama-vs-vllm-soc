@@ -1,6 +1,6 @@
 # 0003. Comparar también con Ollama configurado
 
-Fecha: 22-12-2026. Estado: aceptada.
+Fecha: 22-12-2026. Estado: aceptada. Los huecos cambian por la [0007](0007-bajar-el-presupuesto-kv.md) y la [0010](0010-compartir-la-memoria-kv.md).
 
 ## Contexto
 

@@ -14,10 +14,12 @@ Esto es una demo propia, hecha en un portátil y con alertas inventadas. No es u
 
 Fijo la regla antes de medir para no acomodarla después al resultado. Comparo vLLM con Ollama **con paralelismo configurado**, que es el rival justo. Ollama por defecto sirve para ver qué se gana solo con configurarlo.
 
-En cada nivel de carga (1, 8 y 32 peticiones simultáneas), vLLM compensa si no tiene más errores y cumple al menos una condición:
+En cada nivel de carga (1, 8 y 32 peticiones simultáneas; al final añadí 2, 4 y 16), vLLM compensa si no tiene más errores y cumple al menos una condición:
 
-- atiende 1,5 veces más peticiones por segundo o más, sin empeorar la latencia p95;
+- atiende al menos 1,5 veces las peticiones por segundo de Ollama, sin empeorar la latencia p95;
 - mantiene la latencia p95 en 10 segundos o menos y Ollama no.
+
+Al principio escribí la primera condición como "1,5 veces más". Después de medir aclaré la redacción, porque se podía leer de dos maneras; el criterio es el mismo.
 
 Los umbrales de 1,5 veces y 10 segundos son criterio mío, no un estándar. Si vLLM no los alcanza, la conclusión será que no compensa en este equipo.
 
@@ -87,7 +89,9 @@ Doy a los dos motores **el mismo presupuesto de memoria KV: 16.384 tokens (1792 
 - Ollama la divide en huecos de tamaño fijo, por ejemplo 8 de 2048 tokens.
 - vLLM la reparte en bloques según lo que ocupa cada petición. Si las alertas gastan bastante menos de 2048 tokens, cabrán más de 8 a la vez. Las que no quepan esperarán.
 
-Si no arranca, bajo el presupuesto a 12.288 tokens **en los dos** y lo dejo documentado. Si tampoco cabe, paro y lo consulto antes de cambiar de modelo o de precisión.
+**Cambio tras el primer arranque:** con 16.384 tokens Ollama dejaba parte del modelo en la CPU, así que mido con 12.288 en los dos. Los detalles están en la [decisión 0007](decisiones/0007-bajar-el-presupuesto-kv.md). La tabla de abajo ya lleva las cifras nuevas.
+
+El plan era este: si no arranca, bajo el presupuesto a 12.288 tokens **en los dos** y lo dejo documentado. Si tampoco cabe, paro y lo consulto antes de cambiar de modelo o de precisión.
 
 Los 2048 tokens tienen que cubrir instrucciones, alerta y respuesta. Lo comprobé en la fase 2 con el tokenizador real: la alerta más larga ocupa 439 tokens, 599 con la respuesta máxima.
 
@@ -95,14 +99,14 @@ Los 2048 tokens tienen que cubrir instrucciones, alerta y respuesta. Lo comprob�
 
 | | Ollama por defecto | Ollama con paralelismo | vLLM |
 |---|---|---|---|
-| Peticiones a la vez | 1 (su valor por defecto) | 8, 16 o 24 | hasta 32, según memoria |
-| Contexto por petición | el que elija Ollama | 2048, 1024 o 682 | hasta 2048 |
-| Presupuesto KV | el que elija Ollama | 16.384 tokens | 16.384 tokens |
+| Peticiones a la vez | 1 (su valor por defecto) | 24 | hasta 32, según memoria |
+| Contexto por petición | el que elija Ollama | 512 de media, compartidos | hasta 2048 |
+| Presupuesto KV | el que elija Ollama | 12.288 tokens | 12.288 tokens |
 
 Parámetros principales, comprobados en la documentación y el código de cada proyecto:
 
-- **Ollama con paralelismo:** `OLLAMA_NUM_PARALLEL` y `OLLAMA_CONTEXT_LENGTH`. La petición más larga ocupa 599 tokens contando la respuesta, así que el mismo presupuesto da para 8 huecos de 2048, 16 de 1024 o 24 de 682. Probaré las tres y me quedaré con la que atienda más peticiones por segundo con 32 simultáneas, para no comparar contra una mala configuración. Guardaré todas las pruebas.
-- **vLLM:** `--dtype float16`, `--max-model-len 2048`, `--max-num-seqs 32`, `--kv-cache-memory-bytes 1879048192` y `--default-chat-template-kwargs '{"enable_thinking": false}'`.
+- **Ollama con paralelismo:** `OLLAMA_NUM_PARALLEL` y `OLLAMA_CONTEXT_LENGTH`. La petición más larga ocupa 599 tokens contando la respuesta, así que el mismo presupuesto da para varios repartos. Los probaré y me quedaré con la que atienda más peticiones por segundo con 32 simultáneas, para no comparar contra una mala configuración. Guardaré todas las pruebas. **Resultado:** 24 huecos compartiendo la memoria, como explica la [decisión 0010](decisiones/0010-compartir-la-memoria-kv.md).
+- **vLLM:** `--dtype float16`, `--max-model-len 2048`, `--max-num-seqs 32`, `--kv-cache-memory-bytes 1409286144` y `--default-chat-template-kwargs '{"enable_thinking": false}'`. Tras el arranque añadí `--gpu-memory-utilization 0.8`, que con la memoria KV fijada solo afecta a la comprobación inicial, y la opción de JSON compacto de la [decisión 0009](decisiones/0009-json-compacto-aparte.md).
 - **Sin razonamiento en Ollama:** `reasoning_effort: "none"` en su API compatible con OpenAI.
 
 En los dos Ollama comprobaré que el modelo está entero en la GPU. Si una parte acaba en la CPU, esa medición no vale.
@@ -185,6 +189,8 @@ Un test comprobará el reparto y que no aparezca ninguna otra IP o dominio.
 | 1 | 40 | 3 |
 | 8 | 80 | 3 |
 | 32 | 160 | 3 |
+
+Al final añadí 2, 4 y 16 simultáneas, con 40, 60 y 120 peticiones por repetición, y volví a medirlo todo en una sola ronda.
 
 Cada cliente envía una petición, espera la respuesta y envía la siguiente. Mido contra cada motor directamente, sin LiteLLM, para no mezclar su tiempo con el del motor.
 

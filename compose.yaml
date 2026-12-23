@@ -41,15 +41,22 @@ services:
     environment:
       OLLAMA_HOST: "0.0.0.0:8000"
       OLLAMA_NO_CLOUD: "1"
-      OLLAMA_NUM_PARALLEL: "${OLLAMA_PARALELO:-8}"
-      OLLAMA_CONTEXT_LENGTH: "${OLLAMA_CONTEXTO:-2048}"
+      OLLAMA_NUM_PARALLEL: "${OLLAMA_PARALELO:-24}"
+      OLLAMA_CONTEXT_LENGTH: "${OLLAMA_CONTEXTO:-512}"
+      # Con el margen de serie, 1024 MiB, una parte del modelo acaba en la CPU.
+      LLAMA_ARG_FIT_TARGET: "256"
+      # llama.cpp guarda textos anteriores en la RAM, hasta 8 GB. Aquí no caben y
+      # Linux acababa matando el proceso.
+      LLAMA_ARG_CACHE_RAM: "0"
+      # Con true, los huecos comparten la memoria KV en vez de tener una parte fija.
+      LLAMA_ARG_KV_UNIFIED: "${OLLAMA_KV_COMPARTIDA:-true}"
 
   vllm:
     <<: *gpu
     image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
     profiles: [vllm]
-    # 1879048192 bytes son 16.384 tokens de memoria KV, lo mismo que 8 huecos
-    # de 2048 tokens en Ollama. El cálculo está en docs/spec.md.
+    # 1409286144 bytes son 12.288 tokens de memoria KV, lo mismo que 24 huecos
+    # de 512 tokens en Ollama. El cálculo está en docs/spec.md.
     command:
       - Qwen/Qwen3-1.7B
       - --revision=70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
@@ -58,8 +65,12 @@ services:
       - --dtype=float16
       - --max-model-len=2048
       - --max-num-seqs=32
-      - --kv-cache-memory-bytes=1879048192
+      - --kv-cache-memory-bytes=1409286144
+      # Solo afecta a la comprobación de arranque: con el 0.92 de serie se niega
+      # a empezar, porque Windows ya ocupa parte de la gráfica.
+      - --gpu-memory-utilization=0.8
       - --default-chat-template-kwargs={"enable_thinking":false}
+      - --structured-outputs-config={"backend":"xgrammar","disable_any_whitespace":${VLLM_JSON_COMPACTO:-false}}
       - --port=8000
     environment:
       VLLM_NO_USAGE_STATS: "1"
@@ -82,7 +93,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
-      # La primera vez descarga el modelo y compila, así que tarda.
+      # Compilar los grafos tarda, sobre todo la primera vez.
       start_period: 1200s
 
   litellm:

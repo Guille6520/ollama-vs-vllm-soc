@@ -11,6 +11,8 @@ import subprocess
 from triaje.cliente import MODELO
 
 ESCENARIOS = ("ollama-defecto", "ollama-paralelo", "vllm")
+MODELO_HF = "Qwen/Qwen3-1.7B"
+REVISION_HF = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
 
 
 def compose(*argumentos: str) -> None:
@@ -26,6 +28,13 @@ def main() -> None:
     compose("--profile", "*", "down")
     if args.escenario == "parar":
         return
+
+    if args.escenario == "vllm":
+        # Se descarga aparte: con una conexión lenta se pasaría del plazo de arranque.
+        compose(
+            "--profile", "vllm", "run", "--rm", "--no-deps", "--entrypoint", "hf",
+            "vllm", "download", MODELO_HF, "--revision", REVISION_HF,
+        )  # fmt: skip
 
     perfiles = ["--profile", args.escenario]
     if args.pasarela:
