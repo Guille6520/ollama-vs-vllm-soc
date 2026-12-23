@@ -23,7 +23,7 @@ from triaje.cliente import cuerpo_directo
 from triaje.modelos import Alerta, cargar_alertas
 
 # Peticiones simultáneas y total de cada repetición.
-NIVELES = {1: 40, 8: 80, 32: 160}
+NIVELES = {1: 40, 2: 40, 4: 60, 8: 80, 16: 120, 32: 160}
 REPETICIONES = 3
 TIEMPO_MAXIMO_S = 300
 SEMILLA = 2026
@@ -36,12 +36,15 @@ async def pedir(
     referencia: str,
     origen: float,
     tiempo_maximo_s: float = TIEMPO_MAXIMO_S,
+    con_esquema: bool = True,
 ) -> Peticion:
     cuerpo = {
         **cuerpo_directo(crear_mensajes(alerta, referencia)),
         "stream": True,
         "stream_options": {"include_usage": True},
     }
+    if not con_esquema:
+        del cuerpo["response_format"]
     inicio = time.perf_counter()
     primer_token = None
     partes: list[str] = []
@@ -95,7 +98,11 @@ async def pedir(
 
 
 async def lanzar(
-    url: str, alertas: Sequence[Alerta], simultaneas: int, tiempo_maximo_s: float = TIEMPO_MAXIMO_S
+    url: str,
+    alertas: Sequence[Alerta],
+    simultaneas: int,
+    tiempo_maximo_s: float = TIEMPO_MAXIMO_S,
+    con_esquema: bool = True,
 ) -> tuple[list[Peticion], float]:
     """Mantiene siempre el mismo número de peticiones en marcha."""
     pendientes = iter(alertas)
@@ -110,7 +117,9 @@ async def lanzar(
             for orden, alerta in enumerate(pendientes):
                 referencia = f"{tanda}-{numero:02d}-{orden:03d}"
                 hechas.append(
-                    await pedir(cliente, url, alerta, referencia, origen, tiempo_maximo_s)
+                    await pedir(
+                        cliente, url, alerta, referencia, origen, tiempo_maximo_s, con_esquema
+                    )
                 )
 
         async with asyncio.TaskGroup() as grupo:
@@ -139,10 +148,16 @@ def esperar_enfriamiento(maximo_c: float, limite_s: float = 300) -> float | None
 
 
 def medir_nivel(
-    url: str, escenario: str, alertas: Sequence[Alerta], simultaneas: int, temperatura_c: float
+    url: str,
+    escenario: str,
+    alertas: Sequence[Alerta],
+    simultaneas: int,
+    temperatura_c: float,
+    con_esquema: bool = True,
 ) -> dict:
     inicial = esperar_enfriamiento(temperatura_c)
-    asyncio.run(lanzar(url, preparar_tanda(alertas, max(4, simultaneas), -1), simultaneas))
+    calentamiento = preparar_tanda(alertas, max(4, simultaneas), -1)
+    asyncio.run(lanzar(url, calentamiento, simultaneas, con_esquema=con_esquema))
     carga_ollama = None
     if escenario != "vllm":
         carga_ollama = entorno.comprobar_ollama_en_gpu(url)
@@ -152,7 +167,9 @@ def medir_nivel(
     for repeticion in range(REPETICIONES):
         tanda = preparar_tanda(alertas, NIVELES[simultaneas], repeticion)
         with entorno.Muestreador(url, escenario == "vllm") as muestreador:
-            peticiones, duracion = asyncio.run(lanzar(url, tanda, simultaneas))
+            peticiones, duracion = asyncio.run(
+                lanzar(url, tanda, simultaneas, con_esquema=con_esquema)
+            )
         repeticiones.append((peticiones, duracion))
         resumen = resumir(peticiones, duracion)
         detalle.append(
@@ -186,6 +203,11 @@ def main() -> None:
     parser.add_argument("--resultados", type=Path, default=Path("resultados"))
     parser.add_argument("--niveles", type=int, nargs="+", choices=NIVELES, default=list(NIVELES))
     parser.add_argument("--temperatura", type=float, default=60, help="espera hasta bajar de aquí")
+    parser.add_argument(
+        "--sin-esquema",
+        action="store_true",
+        help="no obliga a escribir JSON; sirve para ver cuánto cuesta obligar",
+    )
     args = parser.parse_args()
 
     alertas = [alerta.sin_etiquetas() for alerta in cargar_alertas(args.alertas)]
@@ -195,12 +217,20 @@ def main() -> None:
         "fecha": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "entorno": entorno.describir(args.url, args.escenario, args.alertas),
         "tiempo_maximo_s": TIEMPO_MAXIMO_S,
+        "con_esquema": not args.sin_esquema,
         "niveles": [],
     }
     try:
         for simultaneas in args.niveles:
             datos["niveles"].append(
-                medir_nivel(args.url, args.escenario, alertas, simultaneas, args.temperatura)
+                medir_nivel(
+                    args.url,
+                    args.escenario,
+                    alertas,
+                    simultaneas,
+                    args.temperatura,
+                    not args.sin_esquema,
+                )
             )
         datos["completa"] = args.niveles == list(NIVELES)
     finally:

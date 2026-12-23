@@ -58,6 +58,15 @@ def test_carga_mantiene_las_simultaneas_y_no_repite_peticiones(crear_servidor):
         assert 0 < hecha.primer_token_s <= hecha.latencia_s
 
 
+def test_carga_puede_prescindir_del_esquema(crear_servidor):
+    servidor = crear_servidor()
+    for con_esquema in (True, False):
+        asyncio.run(lanzar(servidor.url, ALERTAS[:1], 1, con_esquema=con_esquema))
+    con, sin = servidor.peticiones
+    assert "response_format" in con
+    assert "response_format" not in sin
+
+
 def test_carga_anota_cada_tipo_de_error(crear_servidor):
     http, cortado, lento, cerrado = (crear_servidor() for _ in range(4))
     http.estado = 503
