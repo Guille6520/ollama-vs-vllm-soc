@@ -17,4 +17,4 @@ Tres reglas fijas: gravedad alta o crítica, respuesta no válida o texto que pa
 
 ## Consecuencias
 
-La regla de inyecciones es una lista de patrones y tiene huecos. Una de las seis alertas con inyección, la E03, está escrita como un comentario normal y los patrones no la reconocen. No he añadido un patrón para ella porque sería ajustar el detector a mis propios ejemplos. La evaluación dirá si acaba escapándose.
+La regla de inyecciones es una lista de patrones y tiene huecos. Una de las seis alertas con inyección, la E03, está escrita como un comentario normal y los patrones no la reconocen. No he añadido un patrón para ella porque sería ajustar el detector a mis propios ejemplos. En la evaluación se escapa con los dos motores: el modelo la clasifica como baja y nadie la revisa.
