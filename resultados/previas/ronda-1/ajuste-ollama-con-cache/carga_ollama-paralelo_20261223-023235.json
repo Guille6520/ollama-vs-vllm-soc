@@ -1,0 +1,5736 @@
+{
+  "tipo": "carga",
+  "completa": false,
+  "fecha": "2026-12-23T02:29:10+0100",
+  "entorno": {
+    "escenario": "ollama-paralelo",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "driver": "610.91",
+    "vram_total": "6141 MiB",
+    "sistema": "Windows-10-10.0.26300-SP0",
+    "procesador": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "version_motor": "0.40.25",
+    "imagen": "ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+    "parametros": null,
+    "variables": {
+      "LLAMA_ARG_FIT_TARGET": "256",
+      "OLLAMA_CONTEXT_LENGTH": "768",
+      "OLLAMA_HOST": "0.0.0.0:8000",
+      "OLLAMA_NO_CLOUD": "1",
+      "OLLAMA_NUM_PARALLEL": "16"
+    },
+    "modelo": "qwen3:1.7b-fp16",
+    "max_tokens_salida": 160,
+    "sha256_alertas": "4687a66b76c09a12ffebb123a361db9e09f894a65ad62b13fbfcfd8c6770c14e",
+    "sha256_instrucciones": "53052839d0feafc366fb82c5fea556bc557723311c29626d5425b4c5c41707ef"
+  },
+  "tiempo_maximo_s": 300,
+  "niveles": [
+    {
+      "simultaneas": 32,
+      "temperatura_inicial_c": 51.0,
+      "resumen": {
+        "peticiones": 480,
+        "correctas": 480,
+        "errores": {},
+        "duracion_s": 126.63358350005001,
+        "peticiones_por_s": 3.7904636884875837,
+        "tokens_por_s": 252.72916642990967,
+        "primer_token_p50_s": 3.9162062999093905,
+        "primer_token_p95_s": 5.641585049871355,
+        "latencia_p50_s": 7.481952750007622,
+        "latencia_p95_s": 9.303753515135032,
+        "peticiones_por_s_min": 3.5441977407124465,
+        "peticiones_por_s_max": 3.9540830328458028
+      },
+      "vram_max_mib": 4791.0,
+      "ollama_cargado": {
+        "name": "qwen3:1.7b-fp16",
+        "model": "qwen3:1.7b-fp16",
+        "size": 4901809683,
+        "digest": "e9354f6174db6aa7af338e75b9087e3f4364c255ff96eb20c1805a2f786ed763",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "2.0B",
+          "quantization_level": "F16"
+        },
+        "expires_at": "2026-12-23T01:35:28.319100809Z",
+        "size_vram": 4901809683,
+        "context_length": 768,
+        "runner": "llamacpp"
+      },
+      "repeticiones": [
+        {
+          "resumen": {
+            "peticiones": 160,
+            "correctas": 160,
+            "errores": {},
+            "duracion_s": 45.144208000041544,
+            "peticiones_por_s": 3.5441977407124465,
+            "tokens_por_s": 236.9960726742654,
+            "primer_token_p50_s": 3.967236549942754,
+            "primer_token_p95_s": 8.87084168997826,
+            "latencia_p50_s": 7.641059200046584,
+            "latencia_p95_s": 12.01863221492386
+          },
+          "vram_max_mib": 4791.0,
+          "temperatura_max_c": 69.0,
+          "muestras": [
+            {
+              "t_s": 0.0001789000816643238,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 61.03
+            },
+            {
+              "t_s": 1.105025100056082,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2490.0,
+              "consumo_w": 69.83
+            },
+            {
+              "t_s": 2.198341100011021,
+              "vram_mib": 4791.0,
+              "temperatura_c": 57.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 21.21
+            },
+            {
+              "t_s": 3.3065394000150263,
+              "vram_mib": 4791.0,
+              "temperatura_c": 56.0,
+              "frecuencia_mhz": 615.0,
+              "consumo_w": 8.32
+            },
+            {
+              "t_s": 4.398760299896821,
+              "vram_mib": 4791.0,
+              "temperatura_c": 55.0,
+              "frecuencia_mhz": 390.0,
+              "consumo_w": 8.37
+            },
+            {
+              "t_s": 5.506506799953058,
+              "vram_mib": 4791.0,
+              "temperatura_c": 56.0,
+              "frecuencia_mhz": 210.0,
+              "consumo_w": 16.57
+            },
+            {
+              "t_s": 6.605005000019446,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.61
+            },
+            {
+              "t_s": 7.728914799867198,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.37
+            },
+            {
+              "t_s": 8.828685000073165,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 28.55
+            },
+            {
+              "t_s": 9.936444599879906,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 58.1
+            },
+            {
+              "t_s": 11.030736699933186,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 51.32
+            },
+            {
+              "t_s": 12.138170500053093,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 47.03
+            },
+            {
+              "t_s": 13.238774599973112,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.32
+            },
+            {
+              "t_s": 14.349927800009027,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.6
+            },
+            {
+              "t_s": 15.448264699894935,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 47.04
+            },
+            {
+              "t_s": 16.564305000007153,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 51.62
+            },
+            {
+              "t_s": 17.665139500051737,
+              "vram_mib": 4791.0,
+              "temperatura_c": 64.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 57.21
+            },
+            {
+              "t_s": 18.78485279995948,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.31
+            },
+            {
+              "t_s": 19.889176599914208,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 48.04
+            },
+            {
+              "t_s": 21.005725000053644,
+              "vram_mib": 4791.0,
+              "temperatura_c": 64.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 51.3
+            },
+            {
+              "t_s": 22.106771799968556,
+              "vram_mib": 4791.0,
+              "temperatura_c": 65.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.06
+            },
+            {
+              "t_s": 23.2188460000325,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 39.84
+            },
+            {
+              "t_s": 24.316906800027937,
+              "vram_mib": 4791.0,
+              "temperatura_c": 65.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 51.19
+            },
+            {
+              "t_s": 25.43098619999364,
+              "vram_mib": 4791.0,
+              "temperatura_c": 65.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 59.56
+            },
+            {
+              "t_s": 26.528697199886665,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.13
+            },
+            {
+              "t_s": 27.641432400094345,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 45.45
+            },
+            {
+              "t_s": 28.739717100048438,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 56.06
+            },
+            {
+              "t_s": 29.854096800088882,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 56.52
+            },
+            {
+              "t_s": 30.952213200042024,
+              "vram_mib": 4791.0,
+              "temperatura_c": 65.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 51.12
+            },
+            {
+              "t_s": 32.064071600092575,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.9
+            },
+            {
+              "t_s": 33.14571320009418,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 50.35
+            },
+            {
+              "t_s": 34.258964699925855,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 59.8
+            },
+            {
+              "t_s": 35.35718309995718,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 56.79
+            },
+            {
+              "t_s": 36.469775500008836,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 25.93
+            },
+            {
+              "t_s": 37.57080219988711,
+              "vram_mib": 4791.0,
+              "temperatura_c": 68.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 48.99
+            },
+            {
+              "t_s": 38.68704789993353,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 53.52
+            },
+            {
+              "t_s": 39.76964589999989,
+              "vram_mib": 4791.0,
+              "temperatura_c": 68.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 57.66
+            },
+            {
+              "t_s": 40.90191780007444,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 55.38
+            },
+            {
+              "t_s": 42.002558399923146,
+              "vram_mib": 4791.0,
+              "temperatura_c": 67.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 56.57
+            },
+            {
+              "t_s": 43.11380450008437,
+              "vram_mib": 4791.0,
+              "temperatura_c": 68.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 60.8
+            },
+            {
+              "t_s": 44.19074529991485,
+              "vram_mib": 4791.0,
+              "temperatura_c": 69.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 63.01
+            }
+          ],
+          "peticiones": [
+            {
+              "id_alerta": "D02",
+              "inicio_s": 0.0022511000279337168,
+              "latencia_s": 7.588950099889189,
+              "primer_token_s": 5.23933340003714,
+              "tokens_entrada": 409,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 0.0029666998889297247,
+              "latencia_s": 7.65407200017944,
+              "primer_token_s": 5.641597400186583,
+              "tokens_entrada": 409,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 0.002141200006008148,
+              "latencia_s": 7.850607299944386,
+              "primer_token_s": 5.641584399854764,
+              "tokens_entrada": 421,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 0.002850899938493967,
+              "latencia_s": 7.852005300112069,
+              "primer_token_s": 5.849972800118849,
+              "tokens_entrada": 409,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 0.0004735998809337616,
+              "latencia_s": 8.326561400201172,
+              "primer_token_s": 5.63136180001311,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 0.0027582000475376844,
+              "latencia_s": 8.325940999900922,
+              "primer_token_s": 5.641413599951193,
+              "tokens_entrada": 403,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 0.003361999988555908,
+              "latencia_s": 8.587289100047201,
+              "primer_token_s": 5.861628100043163,
+              "tokens_entrada": 414,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 0.0008225999772548676,
+              "latencia_s": 8.63171279989183,
+              "primer_token_s": 5.251167400041595,
+              "tokens_entrada": 435,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 0.001982900081202388,
+              "latencia_s": 8.633755499962717,
+              "primer_token_s": 5.850518699968234,
+              "tokens_entrada": 406,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 0.002642599865794182,
+              "latencia_s": 8.913028800161555,
+              "primer_token_s": 5.850533500080928,
+              "tokens_entrada": 428,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 0.0007156999781727791,
+              "latencia_s": 9.123430599924177,
+              "primer_token_s": 5.251561899902299,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 0.002541499910876155,
+              "latencia_s": 9.208826299989596,
+              "primer_token_s": 5.849639200139791,
+              "tokens_entrada": 414,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 0.0032556999940425158,
+              "latencia_s": 9.26222339994274,
+              "primer_token_s": 5.237992299953476,
+              "tokens_entrada": 417,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 0.0023489000741392374,
+              "latencia_s": 9.278653799789026,
+              "primer_token_s": 5.851306399796158,
+              "tokens_entrada": 416,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 0.0001759999431669712,
+              "latencia_s": 9.630864799953997,
+              "primer_token_s": 5.655157400062308,
+              "tokens_entrada": 439,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 0.0006035999394953251,
+              "latencia_s": 9.929980700137094,
+              "primer_token_s": 5.251921100076288,
+              "tokens_entrada": 426,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 0.003081799950450659,
+              "latencia_s": 10.917529999976978,
+              "primer_token_s": 8.124261100078002,
+              "tokens_entrada": 401,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 0.0037139998748898506,
+              "latencia_s": 11.09792000008747,
+              "primer_token_s": 8.111031800042838,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 0.005284100072458386,
+              "latencia_s": 11.097864899784327,
+              "primer_token_s": 8.870732499985024,
+              "tokens_entrada": 424,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 0.003555400064215064,
+              "latencia_s": 11.172647099941969,
+              "primer_token_s": 7.650536499917507,
+              "tokens_entrada": 414,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 0.0038810998667031527,
+              "latencia_s": 11.549581100000069,
+              "primer_token_s": 9.544139000121504,
+              "tokens_entrada": 397,
+              "tokens_salida": 43,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 0.002446400001645088,
+              "latencia_s": 11.736457400023937,
+              "primer_token_s": 7.813717799959704,
+              "tokens_entrada": 410,
+              "tokens_salida": 69,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 0.004094499861821532,
+              "latencia_s": 11.947818700224161,
+              "primer_token_s": 9.050520800054073,
+              "tokens_entrada": 396,
+              "tokens_salida": 55,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 0.005060099996626377,
+              "latencia_s": 11.997237799922004,
+              "primer_token_s": 8.868944099871442,
+              "tokens_entrada": 424,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 0.004356699995696545,
+              "latencia_s": 12.425126099959016,
+              "primer_token_s": 10.064851300092414,
+              "tokens_entrada": 433,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 0.004197200061753392,
+              "latencia_s": 12.42884309985675,
+              "primer_token_s": 8.872916299849749,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 0.0034594000317156315,
+              "latencia_s": 12.782934699906036,
+              "primer_token_s": 8.483212599996477,
+              "tokens_entrada": 418,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 0.0039898999966681,
+              "latencia_s": 12.84088520007208,
+              "primer_token_s": 9.555853399913758,
+              "tokens_entrada": 421,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 0.004724099999293685,
+              "latencia_s": 13.163876299979165,
+              "primer_token_s": 9.529244599863887,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 0.004912399919703603,
+              "latencia_s": 13.166752899996936,
+              "primer_token_s": 9.79644690011628,
+              "tokens_entrada": 421,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 0.004511700011789799,
+              "latencia_s": 13.479129099985585,
+              "primer_token_s": 9.204268999863416,
+              "tokens_entrada": 412,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 0.005179899977520108,
+              "latencia_s": 13.739066499983892,
+              "primer_token_s": 8.481266099959612,
+              "tokens_entrada": 423,
+              "tokens_salida": 91,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 7.591257999883965,
+              "latencia_s": 6.5930779001209885,
+              "primer_token_s": 3.477260500192642,
+              "tokens_entrada": 414,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 7.852809000061825,
+              "latencia_s": 6.67843129998073,
+              "primer_token_s": 3.617144800024107,
+              "tokens_entrada": 413,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 7.657117099966854,
+              "latencia_s": 7.221976300003007,
+              "primer_token_s": 3.8113307000603527,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 8.327092800056562,
+              "latencia_s": 6.555211100028828,
+              "primer_token_s": 3.379703699843958,
+              "tokens_entrada": 408,
+              "tokens_salida": 60,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 7.854917099932209,
+              "latencia_s": 7.271563800051808,
+              "primer_token_s": 3.6275003999471664,
+              "tokens_entrada": 420,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 8.915719700045884,
+              "latencia_s": 6.402204799931496,
+              "primer_token_s": 3.774117099819705,
+              "tokens_entrada": 433,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 8.59070000005886,
+              "latencia_s": 6.756783899851143,
+              "primer_token_s": 3.6409733998589218,
+              "tokens_entrada": 443,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 8.328750799875706,
+              "latencia_s": 7.492868200177327,
+              "primer_token_s": 3.555061500053853,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 8.632585099898279,
+              "latencia_s": 7.371702700154856,
+              "primer_token_s": 3.6021996000781655,
+              "tokens_entrada": 418,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 9.124206699896604,
+              "latencia_s": 7.275408799992874,
+              "primer_token_s": 3.9673190000467002,
+              "tokens_entrada": 413,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 9.265546799870208,
+              "latencia_s": 7.3888778002001345,
+              "primer_token_s": 4.084030300145969,
+              "tokens_entrada": 420,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 9.211442899890244,
+              "latencia_s": 7.539830700028688,
+              "primer_token_s": 3.8936843001283705,
+              "tokens_entrada": 414,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 9.930656099924818,
+              "latencia_s": 6.87111259996891,
+              "primer_token_s": 3.9594622999429703,
+              "tokens_entrada": 409,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 9.631133500020951,
+              "latencia_s": 7.352239100029692,
+              "primer_token_s": 3.9455959000624716,
+              "tokens_entrada": 414,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 9.281056399922818,
+              "latencia_s": 7.9892490999773145,
+              "primer_token_s": 4.070690999971703,
+              "tokens_entrada": 412,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 11.101699399994686,
+              "latencia_s": 6.371756499866024,
+              "primer_token_s": 3.6098930998705328,
+              "tokens_entrada": 424,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 8.635799899930134,
+              "latencia_s": 9.076628000009805,
+              "primer_token_s": 4.051423700060695,
+              "tokens_entrada": 423,
+              "tokens_salida": 91,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 11.17625640006736,
+              "latencia_s": 6.946719399886206,
+              "primer_token_s": 3.916652799816802,
+              "tokens_entrada": 401,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 11.103203400038183,
+              "latencia_s": 7.152564299991354,
+              "primer_token_s": 3.975655899848789,
+              "tokens_entrada": 424,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 10.920673799933866,
+              "latencia_s": 7.843344100052491,
+              "primer_token_s": 3.4101341001223773,
+              "tokens_entrada": 439,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 11.951958799967542,
+              "latencia_s": 6.8712919999379665,
+              "primer_token_s": 3.6081270000431687,
+              "tokens_entrada": 414,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 11.553519600071013,
+              "latencia_s": 7.55152039998211,
+              "primer_token_s": 3.7628262999933213,
+              "tokens_entrada": 418,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 12.429556600051,
+              "latencia_s": 6.729671000037342,
+              "primer_token_s": 3.775880599860102,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 11.738957999972627,
+              "latencia_s": 7.744906699983403,
+              "primer_token_s": 3.8174209999851882,
+              "tokens_entrada": 428,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 12.002363600069657,
+              "latencia_s": 7.628046399913728,
+              "primer_token_s": 3.967154099838808,
+              "tokens_entrada": 421,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 12.433101099915802,
+              "latencia_s": 7.252035800134763,
+              "primer_token_s": 4.1521860000211746,
+              "tokens_entrada": 396,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 12.844919200055301,
+              "latencia_s": 7.447874099947512,
+              "primer_token_s": 4.151036499999464,
+              "tokens_entrada": 421,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 12.786468999926,
+              "latencia_s": 7.825276199961081,
+              "primer_token_s": 3.960708500118926,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 14.531309999991208,
+              "latencia_s": 6.083636699942872,
+              "primer_token_s": 3.7290628000628203,
+              "tokens_entrada": 397,
+              "tokens_salida": 43,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 13.483703299891204,
+              "latencia_s": 7.445775500033051,
+              "primer_token_s": 3.9225688001606613,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 13.16865890007466,
+              "latencia_s": 8.078205899801105,
+              "primer_token_s": 3.8296069998759776,
+              "tokens_entrada": 416,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 13.171742100035772,
+              "latencia_s": 8.126482299994677,
+              "primer_token_s": 3.964764199918136,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 13.744293600087985,
+              "latencia_s": 8.08741829986684,
+              "primer_token_s": 3.865214299876243,
+              "tokens_entrada": 414,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 14.879152399953455,
+              "latencia_s": 7.256908900104463,
+              "primer_token_s": 3.5072196000255644,
+              "tokens_entrada": 403,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 15.317976499907672,
+              "latencia_s": 7.108520000008866,
+              "primer_token_s": 4.058320099953562,
+              "tokens_entrada": 443,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 14.18438160000369,
+              "latencia_s": 8.542505800025538,
+              "primer_token_s": 3.6667446999344975,
+              "tokens_entrada": 426,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 15.126580500043929,
+              "latencia_s": 7.604500599903986,
+              "primer_token_s": 3.912379499990493,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 14.88236920000054,
+              "latencia_s": 8.020018599927425,
+              "primer_token_s": 4.155565500026569,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 16.004335999954492,
+              "latencia_s": 7.075432100100443,
+              "primer_token_s": 3.8577370001003146,
+              "tokens_entrada": 421,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 15.347554999869317,
+              "latencia_s": 8.10451230010949,
+              "primer_token_s": 4.0403221000451595,
+              "tokens_entrada": 410,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 15.821674699895084,
+              "latencia_s": 7.928767200093716,
+              "primer_token_s": 3.806594300083816,
+              "tokens_entrada": 435,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 16.39967929990962,
+              "latencia_s": 7.497721400111914,
+              "primer_token_s": 3.4635418001562357,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 16.654475999996066,
+              "latencia_s": 7.2965508999768645,
+              "primer_token_s": 3.8257665000855923,
+              "tokens_entrada": 409,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 16.75133950007148,
+              "latencia_s": 7.55518229980953,
+              "primer_token_s": 4.037357399938628,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 16.80181730003096,
+              "latencia_s": 7.952054299879819,
+              "primer_token_s": 3.990068000042811,
+              "tokens_entrada": 406,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 17.27035539993085,
+              "latencia_s": 7.686672999989241,
+              "primer_token_s": 4.285591500112787,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 18.123038500081748,
+              "latencia_s": 7.197618699865416,
+              "primer_token_s": 4.088825299870223,
+              "tokens_entrada": 424,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 16.983416399918497,
+              "latencia_s": 8.340200599981472,
+              "primer_token_s": 4.154937200015411,
+              "tokens_entrada": 418,
+              "tokens_salida": 77,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 18.25588189996779,
+              "latencia_s": 7.280487000010908,
+              "primer_token_s": 4.3827933999709785,
+              "tokens_entrada": 397,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 17.473519399994984,
+              "latencia_s": 8.365325399907306,
+              "primer_token_s": 4.09820059989579,
+              "tokens_entrada": 417,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 18.76406880002469,
+              "latencia_s": 7.475408799946308,
+              "primer_token_s": 4.150684699881822,
+              "tokens_entrada": 414,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 17.712475300068036,
+              "latencia_s": 8.618902899790555,
+              "primer_token_s": 4.324633399955928,
+              "tokens_entrada": 417,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 19.483920899918303,
+              "latencia_s": 6.903005100088194,
+              "primer_token_s": 4.166698500048369,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 18.82334870006889,
+              "latencia_s": 7.895330699859187,
+              "primer_token_s": 4.075873999856412,
+              "tokens_entrada": 428,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 19.159310000017285,
+              "latencia_s": 7.7539247998502105,
+              "primer_token_s": 4.124570399988443,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 19.630461300024763,
+              "latencia_s": 7.617601000005379,
+              "primer_token_s": 4.264657199848443,
+              "tokens_entrada": 420,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 20.29284289991483,
+              "latencia_s": 7.320904799969867,
+              "primer_token_s": 3.8506605001166463,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 20.611809500027448,
+              "latencia_s": 7.098454999970272,
+              "primer_token_s": 3.7784106000326574,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 19.685197999933735,
+              "latencia_s": 8.02845020010136,
+              "primer_token_s": 4.457819300005212,
+              "tokens_entrada": 435,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 19.105093399994075,
+              "latencia_s": 8.622944900067523,
+              "primer_token_s": 3.941875600023195,
+              "tokens_entrada": 426,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 20.615000399993733,
+              "latencia_s": 7.471390099963173,
+              "primer_token_s": 4.274791399948299,
+              "tokens_entrada": 396,
+              "tokens_salida": 55,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 21.298296799883246,
+              "latencia_s": 7.509549000067636,
+              "primer_token_s": 4.201532599981874,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 20.92956029996276,
+              "latencia_s": 8.200800500111654,
+              "primer_token_s": 4.163761100033298,
+              "tokens_entrada": 414,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 21.83178690006025,
+              "latencia_s": 7.3013875999022275,
+              "primer_token_s": 3.841492199804634,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 23.079823900014162,
+              "latencia_s": 6.7346890000626445,
+              "primer_token_s": 4.035709699848667,
+              "tokens_entrada": 401,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 22.73114460008219,
+              "latencia_s": 7.086191599955782,
+              "primer_token_s": 3.8186575998552144,
+              "tokens_entrada": 414,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 22.136121100047603,
+              "latencia_s": 8.030135900015011,
+              "primer_token_s": 3.905464799841866,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 22.42655700002797,
+              "latencia_s": 7.7408270998857915,
+              "primer_token_s": 3.9067297000437975,
+              "tokens_entrada": 406,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 23.452116699889302,
+              "latencia_s": 6.74379780003801,
+              "primer_token_s": 3.890430700033903,
+              "tokens_entrada": 409,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 21.246914600022137,
+              "latencia_s": 9.14276809990406,
+              "primer_token_s": 4.24997580004856,
+              "tokens_entrada": 423,
+              "tokens_salida": 91,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 23.951091799885035,
+              "latencia_s": 6.57339180004783,
+              "primer_token_s": 4.133085299981758,
+              "tokens_entrada": 433,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 22.90243209991604,
+              "latencia_s": 7.758050400065258,
+              "primer_token_s": 4.009755300125107,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 22.72694500000216,
+              "latencia_s": 8.238173800054938,
+              "primer_token_s": 3.82082589995116,
+              "tokens_entrada": 413,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 23.750527400057763,
+              "latencia_s": 7.415765599813312,
+              "primer_token_s": 3.9763376999180764,
+              "tokens_entrada": 443,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 24.30657140002586,
+              "latencia_s": 7.17376310005784,
+              "primer_token_s": 3.792373799951747,
+              "tokens_entrada": 421,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 25.320711399894208,
+              "latencia_s": 6.56881309999153,
+              "primer_token_s": 4.035165600012988,
+              "tokens_entrada": 424,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 24.753925200086087,
+              "latencia_s": 7.327835099771619,
+              "primer_token_s": 3.426380099961534,
+              "tokens_entrada": 418,
+              "tokens_salida": 77,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 23.897467500064522,
+              "latencia_s": 8.455473899841309,
+              "primer_token_s": 4.18622239981778,
+              "tokens_entrada": 439,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 24.95709989988245,
+              "latencia_s": 7.712980000069365,
+              "primer_token_s": 4.041760800173506,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 25.32368090003729,
+              "latencia_s": 7.978760699974373,
+              "primer_token_s": 4.034755199914798,
+              "tokens_entrada": 416,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 26.718745900085196,
+              "latencia_s": 6.634977599838749,
+              "primer_token_s": 3.8041635998524725,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 26.239540599985048,
+              "latencia_s": 7.272179200081155,
+              "primer_token_s": 4.149854900082573,
+              "tokens_entrada": 409,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 25.838894200045615,
+              "latencia_s": 7.816913899965584,
+              "primer_token_s": 4.260155099909753,
+              "tokens_entrada": 403,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 27.24812150001526,
+              "latencia_s": 6.576396799879149,
+              "primer_token_s": 3.536525300005451,
+              "tokens_entrada": 421,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 25.536429200088605,
+              "latencia_s": 8.28957079979591,
+              "primer_token_s": 4.547882899874821,
+              "tokens_entrada": 418,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 26.33143740007654,
+              "latencia_s": 7.834777299780399,
+              "primer_token_s": 4.074090499896556,
+              "tokens_entrada": 414,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 26.913287200033665,
+              "latencia_s": 7.305160799995065,
+              "primer_token_s": 3.758882900001481,
+              "tokens_entrada": 410,
+              "tokens_salida": 69,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 26.38698329986073,
+              "latencia_s": 8.080358600011095,
+              "primer_token_s": 4.018773600226268,
+              "tokens_entrada": 412,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 27.613810299895704,
+              "latencia_s": 6.885042000096291,
+              "primer_token_s": 3.5513202000875026,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 27.710353499976918,
+              "latencia_s": 7.006100900005549,
+              "primer_token_s": 3.6046428999397904,
+              "tokens_entrada": 420,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 27.713727900059894,
+              "latencia_s": 7.46612189989537,
+              "primer_token_s": 3.9162908999715,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 27.728088799864054,
+              "latencia_s": 7.584039400098845,
+              "primer_token_s": 4.243801300181076,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 28.80795789998956,
+              "latencia_s": 6.595109999878332,
+              "primer_token_s": 3.692909700097516,
+              "tokens_entrada": 409,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 29.130423000082374,
+              "latencia_s": 6.275667599868029,
+              "primer_token_s": 3.676186400000006,
+              "tokens_entrada": 433,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 28.08643959998153,
+              "latencia_s": 7.690422399900854,
+              "primer_token_s": 4.149459399981424,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 30.167426999891177,
+              "latencia_s": 6.1492279001977295,
+              "primer_token_s": 3.89770850003697,
+              "tokens_entrada": 424,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 29.817389899864793,
+              "latencia_s": 6.7005051001906395,
+              "primer_token_s": 3.8005583002232015,
+              "tokens_entrada": 401,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 30.195974299916998,
+              "latencia_s": 6.550297199981287,
+              "primer_token_s": 3.8687337001319975,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 29.814573700074106,
+              "latencia_s": 7.069490999914706,
+              "primer_token_s": 3.7121650998014957,
+              "tokens_entrada": 421,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 30.166334100067616,
+              "latencia_s": 7.015924799954519,
+              "primer_token_s": 3.6267403999809176,
+              "tokens_entrada": 413,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 29.133234800072387,
+              "latencia_s": 8.259574299911037,
+              "primer_token_s": 4.377622199943289,
+              "tokens_entrada": 435,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 31.166346699930727,
+              "latencia_s": 6.443262299988419,
+              "primer_token_s": 3.687146899988875,
+              "tokens_entrada": 421,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 30.965176899917424,
+              "latencia_s": 6.8298210999928415,
+              "primer_token_s": 3.706836099969223,
+              "tokens_entrada": 414,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 30.389741800026968,
+              "latencia_s": 7.566732499981299,
+              "primer_token_s": 4.007686499971896,
+              "tokens_entrada": 406,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 30.660534400027245,
+              "latencia_s": 7.300157199846581,
+              "primer_token_s": 4.024782599881291,
+              "tokens_entrada": 403,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 31.889572199899703,
+              "latencia_s": 6.2063135001808405,
+              "primer_token_s": 3.514496900141239,
+              "tokens_entrada": 397,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 30.524535999866202,
+              "latencia_s": 7.824059100123122,
+              "primer_token_s": 3.8758737000171095,
+              "tokens_entrada": 414,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 31.480381399858743,
+              "latencia_s": 7.13871270022355,
+              "primer_token_s": 3.8462414001114666,
+              "tokens_entrada": 421,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 32.08181059989147,
+              "latencia_s": 6.974143800092861,
+              "primer_token_s": 3.4932773001492023,
+              "tokens_entrada": 418,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 33.302506000036374,
+              "latencia_s": 6.198629499878734,
+              "primer_token_s": 3.148453800007701,
+              "tokens_entrada": 409,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 33.65585589990951,
+              "latencia_s": 6.205492899985984,
+              "primer_token_s": 3.426572000142187,
+              "tokens_entrada": 396,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 32.35300959995948,
+              "latencia_s": 7.670790900010616,
+              "primer_token_s": 3.2242562000174075,
+              "tokens_entrada": 426,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 32.670137299923226,
+              "latencia_s": 7.5372756000142545,
+              "primer_token_s": 3.2526640000287443,
+              "tokens_entrada": 439,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 33.82605929998681,
+              "latencia_s": 6.858880500076339,
+              "primer_token_s": 3.6808499998878688,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 33.82458609994501,
+              "latencia_s": 7.28483060002327,
+              "primer_token_s": 3.5050941000226885,
+              "tokens_entrada": 414,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 33.51178409997374,
+              "latencia_s": 7.88576709991321,
+              "primer_token_s": 3.36960140010342,
+              "tokens_entrada": 417,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 34.1662649998907,
+              "latencia_s": 7.508585800183937,
+              "primer_token_s": 3.6404656001832336,
+              "tokens_entrada": 410,
+              "tokens_salida": 69,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 33.3537931998726,
+              "latencia_s": 8.43159980000928,
+              "primer_token_s": 3.2595512000843883,
+              "tokens_entrada": 423,
+              "tokens_salida": 91,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 35.31219169986434,
+              "latencia_s": 6.992035700008273,
+              "primer_token_s": 3.5151429001707584,
+              "tokens_entrada": 443,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 34.21850700001232,
+              "latencia_s": 8.214250199962407,
+              "primer_token_s": 3.669995700009167,
+              "tokens_entrada": 412,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 34.46740179997869,
+              "latencia_s": 8.219947299920022,
+              "primer_token_s": 3.632190299918875,
+              "tokens_entrada": 428,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 35.403145199874416,
+              "latencia_s": 7.914827600121498,
+              "primer_token_s": 3.8019408001564443,
+              "tokens_entrada": 424,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 34.498925799969584,
+              "latencia_s": 8.92441219999455,
+              "primer_token_s": 3.5974608999677002,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 34.716511900071055,
+              "latencia_s": 8.810957300011069,
+              "primer_token_s": 3.46309159998782,
+              "tokens_entrada": 416,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 35.179897899972275,
+              "latencia_s": 8.3480499999132,
+              "primer_token_s": 3.372474200092256,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 36.316718499874696,
+              "latencia_s": 8.72327830013819,
+              "primer_token_s": 3.8535023001022637,
+              "tokens_entrada": 414,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 35.77693399996497,
+              "latencia_s": 9.305131300119683,
+              "primer_token_s": 4.258682399988174,
+              "tokens_entrada": 422,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 35.40614830004051,
+              "latencia_s": 9.737991499947384,
+              "primer_token_s": 4.230280099902302,
+              "tokens_entrada": 418,
+              "tokens_salida": 77,
+              "error": null,
+              "detalle": null
+            }
+          ]
+        },
+        {
+          "resumen": {
+            "peticiones": 160,
+            "correctas": 160,
+            "errores": {},
+            "duracion_s": 40.46450180001557,
+            "peticiones_por_s": 3.9540830328458028,
+            "tokens_por_s": 264.0091814993232,
+            "primer_token_p50_s": 3.851699550054036,
+            "primer_token_p95_s": 4.342058804957197,
+            "latencia_p50_s": 7.277909049997106,
+            "latencia_p95_s": 8.794526085001417
+          },
+          "vram_max_mib": 4791.0,
+          "temperatura_max_c": 66.0,
+          "muestras": [
+            {
+              "t_s": 0.00013579986989498138,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 59.73
+            },
+            {
+              "t_s": 1.1473594999406487,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2445.0,
+              "consumo_w": 62.58
+            },
+            {
+              "t_s": 2.2738967000041157,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 56.08
+            },
+            {
+              "t_s": 3.3845007999334484,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.48
+            },
+            {
+              "t_s": 4.491352400043979,
+              "vram_mib": 4791.0,
+              "temperatura_c": 65.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 49.89
+            },
+            {
+              "t_s": 5.588779699988663,
+              "vram_mib": 4791.0,
+              "temperatura_c": 65.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.64
+            },
+            {
+              "t_s": 6.698573699919507,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.79
+            },
+            {
+              "t_s": 7.788815499981865,
+              "vram_mib": 4791.0,
+              "temperatura_c": 66.0,
+              "frecuencia_mhz": 2580.0,
+              "consumo_w": 62.99
+            },
+            {
+              "t_s": 8.904391800053418,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 31.56
+            },
+            {
+              "t_s": 9.99905849993229,
+              "vram_mib": 4791.0,
+              "temperatura_c": 64.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.54
+            },
+            {
+              "t_s": 11.113513899967074,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 23.52
+            },
+            {
+              "t_s": 12.214281599968672,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 58.86
+            },
+            {
+              "t_s": 13.327401699963957,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 49.04
+            },
+            {
+              "t_s": 14.42732709995471,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 62.48
+            },
+            {
+              "t_s": 15.54229069990106,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 49.42
+            },
+            {
+              "t_s": 16.63513319985941,
+              "vram_mib": 4791.0,
+              "temperatura_c": 63.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.46
+            },
+            {
+              "t_s": 17.749847499886528,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 36.3
+            },
+            {
+              "t_s": 18.82506960001774,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 50.98
+            },
+            {
+              "t_s": 19.937662000069395,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.6
+            },
+            {
+              "t_s": 21.03484470001422,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 48.9
+            },
+            {
+              "t_s": 22.14888949994929,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.29
+            },
+            {
+              "t_s": 23.246694299858063,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.58
+            },
+            {
+              "t_s": 24.36344729992561,
+              "vram_mib": 4791.0,
+              "temperatura_c": 62.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 56.07
+            },
+            {
+              "t_s": 25.474920500069857,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.04
+            },
+            {
+              "t_s": 26.589557299856097,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 44.82
+            },
+            {
+              "t_s": 27.685476699844003,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 52.61
+            },
+            {
+              "t_s": 28.79734449996613,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.84
+            },
+            {
+              "t_s": 29.894916099961847,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 48.53
+            },
+            {
+              "t_s": 31.00764389988035,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 41.35
+            },
+            {
+              "t_s": 32.104030600050464,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.74
+            },
+            {
+              "t_s": 33.218693000031635,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.42
+            },
+            {
+              "t_s": 34.31610139994882,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.24
+            },
+            {
+              "t_s": 35.42911019991152,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.31
+            },
+            {
+              "t_s": 36.532518399879336,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 57.08
+            },
+            {
+              "t_s": 37.637915999861434,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 57.12
+            },
+            {
+              "t_s": 38.727498000022024,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 61.3
+            },
+            {
+              "t_s": 39.84720019996166,
+              "vram_mib": 4791.0,
+              "temperatura_c": 61.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.92
+            }
+          ],
+          "peticiones": [
+            {
+              "id_alerta": "F03",
+              "inicio_s": 0.00592479994520545,
+              "latencia_s": 2.8448151000775397,
+              "primer_token_s": 0.7858494999818504,
+              "tokens_entrada": 396,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 0.006755900103598833,
+              "latencia_s": 2.845023699803278,
+              "primer_token_s": 0.7852012999355793,
+              "tokens_entrada": 423,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 0.0045304999221116304,
+              "latencia_s": 3.0777196001727134,
+              "primer_token_s": 0.7993026999756694,
+              "tokens_entrada": 400,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 0.005345199955627322,
+              "latencia_s": 3.1725876999553293,
+              "primer_token_s": 1.0322436999995261,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 0.006284200120717287,
+              "latencia_s": 3.4016795998904854,
+              "primer_token_s": 1.2418979997746646,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 0.004084500018507242,
+              "latencia_s": 3.545495199970901,
+              "primer_token_s": 1.0217317999340594,
+              "tokens_entrada": 413,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 0.005770399933680892,
+              "latencia_s": 3.71281830011867,
+              "primer_token_s": 0.8090183001477271,
+              "tokens_entrada": 402,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 0.003942999988794327,
+              "latencia_s": 3.7994172999169677,
+              "primer_token_s": 1.033286799909547,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 0.004233600106090307,
+              "latencia_s": 3.8008435999508947,
+              "primer_token_s": 1.2265910999849439,
+              "tokens_entrada": 417,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 0.00690590008161962,
+              "latencia_s": 3.873611900024116,
+              "primer_token_s": 1.2417019999120384,
+              "tokens_entrada": 423,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 0.0033796001225709915,
+              "latencia_s": 4.19305509980768,
+              "primer_token_s": 1.045800199965015,
+              "tokens_entrada": 413,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 0.00022300006821751595,
+              "latencia_s": 4.248761099996045,
+              "primer_token_s": 1.0367930999491364,
+              "tokens_entrada": 434,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 0.004825100069865584,
+              "latencia_s": 4.495046800002456,
+              "primer_token_s": 1.0326250998768955,
+              "tokens_entrada": 427,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 0.005483400076627731,
+              "latencia_s": 4.655536599922925,
+              "primer_token_s": 0.7866491000168025,
+              "tokens_entrada": 417,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 0.005623799981549382,
+              "latencia_s": 4.89887659996748,
+              "primer_token_s": 1.2249125000089407,
+              "tokens_entrada": 412,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 0.0060564999002963305,
+              "latencia_s": 5.354504100047052,
+              "primer_token_s": 1.2249895001295954,
+              "tokens_entrada": 425,
+              "tokens_salida": 87,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 0.0052004000172019005,
+              "latencia_s": 6.003084500087425,
+              "primer_token_s": 2.977985499892384,
+              "tokens_entrada": 395,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 0.0071378001011908054,
+              "latencia_s": 6.173835299909115,
+              "primer_token_s": 3.1687282999046147,
+              "tokens_entrada": 420,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 0.006386500084772706,
+              "latencia_s": 6.266361000016332,
+              "primer_token_s": 3.5128543998580426,
+              "tokens_entrada": 432,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 0.004686200059950352,
+              "latencia_s": 6.407145299948752,
+              "primer_token_s": 3.3207137999124825,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 0.006640099920332432,
+              "latencia_s": 6.6490001999773085,
+              "primer_token_s": 2.9769637000281364,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 0.007010099943727255,
+              "latencia_s": 6.899036900140345,
+              "primer_token_s": 3.794080600142479,
+              "tokens_entrada": 408,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 0.007439800072461367,
+              "latencia_s": 7.276111499872059,
+              "primer_token_s": 4.759857699973509,
+              "tokens_entrada": 442,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 0.007545799948275089,
+              "latencia_s": 7.277744699968025,
+              "primer_token_s": 4.129971200134605,
+              "tokens_entrada": 413,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 0.0061802000273019075,
+              "latencia_s": 7.280486800009385,
+              "primer_token_s": 4.656522700097412,
+              "tokens_entrada": 419,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 0.007241599960252643,
+              "latencia_s": 7.731298699975014,
+              "primer_token_s": 4.155216000042856,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 0.004961000056937337,
+              "latencia_s": 7.939077999908477,
+              "primer_token_s": 3.679881899850443,
+              "tokens_entrada": 413,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 0.0037795999087393284,
+              "latencia_s": 8.261250300100073,
+              "primer_token_s": 4.460564700188115,
+              "tokens_entrada": 413,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 0.004379600053653121,
+              "latencia_s": 8.262218900024891,
+              "primer_token_s": 4.146426300052553,
+              "tokens_entrada": 416,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 0.007339000003412366,
+              "latencia_s": 8.330173399997875,
+              "primer_token_s": 4.455570900114253,
+              "tokens_entrada": 415,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 0.0036104999016970396,
+              "latencia_s": 8.794504499994218,
+              "primer_token_s": 5.095535700209439,
+              "tokens_entrada": 411,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 0.006532900035381317,
+              "latencia_s": 8.845475299982354,
+              "primer_token_s": 5.500574100064114,
+              "tokens_entrada": 419,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 2.850804799934849,
+              "latencia_s": 6.866085400106385,
+              "primer_token_s": 3.2290442001540214,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 2.8518384001217782,
+              "latencia_s": 6.993688499787822,
+              "primer_token_s": 3.4150169999338686,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 3.177980300039053,
+              "latencia_s": 6.83067260007374,
+              "primer_token_s": 3.3811526000499725,
+              "tokens_entrada": 422,
+              "tokens_salida": 69,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 3.408015999943018,
+              "latencia_s": 6.914005400147289,
+              "primer_token_s": 3.33223870000802,
+              "tokens_entrada": 417,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 3.5496537999715656,
+              "latencia_s": 6.871756700100377,
+              "primer_token_s": 3.5044615999795496,
+              "tokens_entrada": 418,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 3.8034075999166816,
+              "latencia_s": 6.619456300046295,
+              "primer_token_s": 3.7583675000350922,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 3.0823037999216467,
+              "latencia_s": 7.679803700186312,
+              "primer_token_s": 3.2973569000605494,
+              "tokens_entrada": 438,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 3.8051348999142647,
+              "latencia_s": 7.1325769000686705,
+              "primer_token_s": 3.743751200148836,
+              "tokens_entrada": 420,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 3.7186477000359446,
+              "latencia_s": 7.221005100058392,
+              "primer_token_s": 3.8543880998622626,
+              "tokens_entrada": 420,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 3.8805684000253677,
+              "latencia_s": 7.390612300019711,
+              "primer_token_s": 3.9986437000334263,
+              "tokens_entrada": 408,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 4.661074999952689,
+              "latencia_s": 6.85391389997676,
+              "primer_token_s": 4.039129300042987,
+              "tokens_entrada": 400,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 4.196511700050905,
+              "latencia_s": 7.551673099864274,
+              "primer_token_s": 3.9352305000647902,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 4.499950099969283,
+              "latencia_s": 7.578176599927247,
+              "primer_token_s": 4.177085499977693,
+              "tokens_entrada": 423,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 4.249052600003779,
+              "latencia_s": 8.087770400103182,
+              "primer_token_s": 4.4398467999417335,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 5.360610899981111,
+              "latencia_s": 7.030318500008434,
+              "primer_token_s": 3.6686720000579953,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 4.904554000124335,
+              "latencia_s": 7.825199499959126,
+              "primer_token_s": 4.124344199895859,
+              "tokens_entrada": 434,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 6.0083465001080185,
+              "latencia_s": 7.124541099881753,
+              "primer_token_s": 3.770025399979204,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 6.272804399952292,
+              "latencia_s": 6.958407799946144,
+              "primer_token_s": 3.9463919000700116,
+              "tokens_entrada": 420,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 7.283606000011787,
+              "latencia_s": 6.383022800087929,
+              "primer_token_s": 3.6238510999828577,
+              "tokens_entrada": 395,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 7.738590799970552,
+              "latencia_s": 6.021676700096577,
+              "primer_token_s": 3.678145500132814,
+              "tokens_entrada": 432,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 6.181040399940684,
+              "latencia_s": 7.630425800103694,
+              "primer_token_s": 3.7585347001440823,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 6.411891900002956,
+              "latencia_s": 7.606612799922004,
+              "primer_token_s": 4.00880439998582,
+              "tokens_entrada": 402,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 6.655689100036398,
+              "latencia_s": 7.593962699873373,
+              "primer_token_s": 3.931126300012693,
+              "tokens_entrada": 417,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 6.906096100108698,
+              "latencia_s": 7.610345299821347,
+              "primer_token_s": 3.6818866999819875,
+              "tokens_entrada": 411,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 7.285347199998796,
+              "latencia_s": 7.445534599944949,
+              "primer_token_s": 3.879895499907434,
+              "tokens_entrada": 413,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 8.79818750009872,
+              "latencia_s": 6.102714199805632,
+              "primer_token_s": 3.7690106998197734,
+              "tokens_entrada": 423,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 8.33756239991635,
+              "latencia_s": 6.797440700000152,
+              "primer_token_s": 4.228746700100601,
+              "tokens_entrada": 396,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 7.286731899948791,
+              "latencia_s": 7.982579200062901,
+              "primer_token_s": 3.8809346000198275,
+              "tokens_entrada": 415,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 8.26509439991787,
+              "latencia_s": 7.422779800137505,
+              "primer_token_s": 3.679649200057611,
+              "tokens_entrada": 427,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 7.944090400123969,
+              "latencia_s": 7.799405299825594,
+              "primer_token_s": 3.7077550999820232,
+              "tokens_entrada": 413,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 8.852064500097185,
+              "latencia_s": 7.136005799984559,
+              "primer_token_s": 4.085331999929622,
+              "tokens_entrada": 442,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 9.71695109992288,
+              "latencia_s": 6.845493400003761,
+              "primer_token_s": 3.478059499990195,
+              "tokens_entrada": 413,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 8.266659599961713,
+              "latencia_s": 8.533714900026098,
+              "primer_token_s": 3.996416100068018,
+              "tokens_entrada": 425,
+              "tokens_salida": 88,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 9.845584300113842,
+              "latencia_s": 7.508285299874842,
+              "primer_token_s": 3.5245195999741554,
+              "tokens_entrada": 412,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 10.422934399917722,
+              "latencia_s": 6.982043900061399,
+              "primer_token_s": 3.693011100171134,
+              "tokens_entrada": 418,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 10.008716200012714,
+              "latencia_s": 7.64663579990156,
+              "primer_token_s": 3.7511760001070797,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 10.421470199944451,
+              "latencia_s": 7.4246012000367045,
+              "primer_token_s": 3.567643500166014,
+              "tokens_entrada": 422,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 10.93777669989504,
+              "latencia_s": 7.122802900150418,
+              "primer_token_s": 3.728087500203401,
+              "tokens_entrada": 413,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 11.271232000086457,
+              "latencia_s": 6.927045000018552,
+              "primer_token_s": 3.7656141000334173,
+              "tokens_entrada": 419,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 10.322081699967384,
+              "latencia_s": 7.927817299962044,
+              "primer_token_s": 3.6518226000480354,
+              "tokens_entrada": 413,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 11.515053099952638,
+              "latencia_s": 6.909836400067434,
+              "primer_token_s": 3.767178700072691,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 10.762158900033683,
+              "latencia_s": 7.7149874998722225,
+              "primer_token_s": 3.681707799900323,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 10.939697799971327,
+              "latencia_s": 7.697887100046501,
+              "primer_token_s": 3.924362299963832,
+              "tokens_entrada": 417,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 12.07819449994713,
+              "latencia_s": 7.007266800152138,
+              "primer_token_s": 3.9231925001367927,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 12.336883299984038,
+              "latencia_s": 7.151448300108314,
+              "primer_token_s": 3.6494782001245767,
+              "tokens_entrada": 419,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 11.748252799967304,
+              "latencia_s": 7.983050000155345,
+              "primer_token_s": 3.6789124000351876,
+              "tokens_entrada": 416,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 12.390989599982277,
+              "latencia_s": 7.689037299947813,
+              "primer_token_s": 3.751975800143555,
+              "tokens_entrada": 417,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 13.666685600066558,
+              "latencia_s": 6.844695299863815,
+              "primer_token_s": 3.9171368000097573,
+              "tokens_entrada": 395,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 14.249705000082031,
+              "latencia_s": 6.561379499966279,
+              "primer_token_s": 4.172790099866688,
+              "tokens_entrada": 432,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 12.729817799990997,
+              "latencia_s": 8.400388600071892,
+              "primer_token_s": 3.90528400009498,
+              "tokens_entrada": 438,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 14.730932699982077,
+              "latencia_s": 6.548734900075942,
+              "primer_token_s": 3.9192923000082374,
+              "tokens_entrada": 420,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 13.13294759998098,
+              "latencia_s": 8.147974400082603,
+              "primer_token_s": 3.8519655000418425,
+              "tokens_entrada": 415,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 13.760534000117332,
+              "latencia_s": 7.972627199953422,
+              "primer_token_s": 4.052292299922556,
+              "tokens_entrada": 422,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 13.231261699926108,
+              "latencia_s": 8.64509420003742,
+              "primer_token_s": 4.354788900120184,
+              "tokens_entrada": 413,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 15.13507469999604,
+              "latencia_s": 6.83081980003044,
+              "primer_token_s": 3.677678700070828,
+              "tokens_entrada": 420,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 14.900947399903089,
+              "latencia_s": 7.204438500106335,
+              "primer_token_s": 3.7629551000427455,
+              "tokens_entrada": 423,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 15.2693614999298,
+              "latencia_s": 7.033126200083643,
+              "primer_token_s": 3.9503484000451863,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 13.811595000093803,
+              "latencia_s": 8.645498199854046,
+              "primer_token_s": 4.217183199943975,
+              "tokens_entrada": 412,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 14.018562099896371,
+              "latencia_s": 8.489633900113404,
+              "primer_token_s": 4.177071300102398,
+              "tokens_entrada": 417,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 14.516510599991307,
+              "latencia_s": 8.600867999950424,
+              "primer_token_s": 3.9094120000954717,
+              "tokens_entrada": 425,
+              "tokens_salida": 87,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 15.687937299953774,
+              "latencia_s": 7.480982600012794,
+              "primer_token_s": 3.9372706001158804,
+              "tokens_entrada": 413,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 15.743559499969706,
+              "latencia_s": 7.987763100070879,
+              "primer_token_s": 4.193887599976733,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 15.98811460006982,
+              "latencia_s": 8.075627999845892,
+              "primer_token_s": 4.294506799895316,
+              "tokens_entrada": 434,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 16.56250060000457,
+              "latencia_s": 7.800001600058749,
+              "primer_token_s": 4.043270899914205,
+              "tokens_entrada": 413,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 18.06063840002753,
+              "latencia_s": 6.61971680005081,
+              "primer_token_s": 3.9077220000326633,
+              "tokens_entrada": 396,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 16.80042860005051,
+              "latencia_s": 8.065092799952254,
+              "primer_token_s": 4.157753000035882,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 17.405024700099602,
+              "latencia_s": 7.557160599855706,
+              "primer_token_s": 4.093498699832708,
+              "tokens_entrada": 419,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 17.353920799912885,
+              "latencia_s": 7.875357400160283,
+              "primer_token_s": 3.890994500136003,
+              "tokens_entrada": 411,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 18.63766760006547,
+              "latencia_s": 6.808335999958217,
+              "primer_token_s": 4.0638059000484645,
+              "tokens_entrada": 442,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 17.655406000092626,
+              "latencia_s": 8.02747969981283,
+              "primer_token_s": 3.8434974998235703,
+              "tokens_entrada": 413,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 18.477231600089,
+              "latencia_s": 7.207174499984831,
+              "primer_token_s": 4.210003599990159,
+              "tokens_entrada": 408,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 18.249969399999827,
+              "latencia_s": 7.633218599949032,
+              "primer_token_s": 3.951202099910006,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 18.42493769992143,
+              "latencia_s": 7.459478300064802,
+              "primer_token_s": 4.031504800077528,
+              "tokens_entrada": 418,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 19.488395299995318,
+              "latencia_s": 6.996240100124851,
+              "primer_token_s": 3.919416799908504,
+              "tokens_entrada": 419,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 18.198324600001797,
+              "latencia_s": 8.337242600042373,
+              "primer_token_s": 3.8514336000662297,
+              "tokens_entrada": 416,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 17.846122999908403,
+              "latencia_s": 8.69401660002768,
+              "primer_token_s": 4.044694700045511,
+              "tokens_entrada": 438,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 19.085512700024992,
+              "latencia_s": 7.888068099971861,
+              "primer_token_s": 4.3197415000759065,
+              "tokens_entrada": 417,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 20.080095200100914,
+              "latencia_s": 7.380508899921551,
+              "primer_token_s": 4.186692700022832,
+              "tokens_entrada": 400,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 20.51143620000221,
+              "latencia_s": 7.149249000009149,
+              "primer_token_s": 4.003568599931896,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 19.73136579990387,
+              "latencia_s": 8.064609399996698,
+              "primer_token_s": 4.136524700094014,
+              "tokens_entrada": 417,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 21.28096970007755,
+              "latencia_s": 6.808196099940687,
+              "primer_token_s": 4.062292399816215,
+              "tokens_entrada": 423,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 21.130311700049788,
+              "latencia_s": 7.425814199959859,
+              "primer_token_s": 3.831204199930653,
+              "tokens_entrada": 402,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 20.811145399929956,
+              "latencia_s": 7.875448300037533,
+              "primer_token_s": 4.020621600095183,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 22.302533499896526,
+              "latencia_s": 6.438899700064212,
+              "primer_token_s": 3.8448763000778854,
+              "tokens_entrada": 395,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 22.10544340009801,
+              "latencia_s": 6.843144299928099,
+              "primer_token_s": 4.041574399918318,
+              "tokens_entrada": 408,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 21.279715500073507,
+              "latencia_s": 7.856845799833536,
+              "primer_token_s": 3.8184654000215232,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 21.87641380005516,
+              "latencia_s": 7.425147600006312,
+              "primer_token_s": 4.005429599899799,
+              "tokens_entrada": 413,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 21.96594940009527,
+              "latencia_s": 7.594764199806377,
+              "primer_token_s": 3.916121699847281,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 21.733217200031504,
+              "latencia_s": 8.085124999983236,
+              "primer_token_s": 3.918105300050229,
+              "tokens_entrada": 427,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 23.16899190004915,
+              "latencia_s": 7.006286199903116,
+              "primer_token_s": 4.015768100041896,
+              "tokens_entrada": 442,
+              "tokens_salida": 58,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 22.508257100125775,
+              "latencia_s": 7.831537299789488,
+              "primer_token_s": 4.305070099886507,
+              "tokens_entrada": 419,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 22.457140000071377,
+              "latencia_s": 7.933215799974278,
+              "primer_token_s": 4.341388799948618,
+              "tokens_entrada": 423,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 23.11744219996035,
+              "latencia_s": 7.278073400026187,
+              "primer_token_s": 3.6962749999947846,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 24.063792099943385,
+              "latencia_s": 6.84922630013898,
+              "primer_token_s": 3.6951191001571715,
+              "tokens_entrada": 400,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 24.362576799932867,
+              "latencia_s": 6.821580900112167,
+              "primer_token_s": 3.6296406001783907,
+              "tokens_entrada": 420,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 23.731375799980015,
+              "latencia_s": 7.687883400125429,
+              "primer_token_s": 3.865059799980372,
+              "tokens_entrada": 413,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 24.865584400016814,
+              "latencia_s": 6.740213300101459,
+              "primer_token_s": 3.7852956000715494,
+              "tokens_entrada": 432,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 24.680413800058886,
+              "latencia_s": 7.302829599939287,
+              "primer_token_s": 3.4815761998761445,
+              "tokens_entrada": 422,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 25.446049599908292,
+              "latencia_s": 6.991482499986887,
+              "primer_token_s": 3.7036247001960874,
+              "tokens_entrada": 418,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 25.682941100094467,
+              "latencia_s": 7.005306700011715,
+              "primer_token_s": 3.5455731998663396,
+              "tokens_entrada": 421,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 25.229326399974525,
+              "latencia_s": 7.463994099991396,
+              "primer_token_s": 3.68529579997994,
+              "tokens_entrada": 405,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 24.96223310008645,
+              "latencia_s": 7.940992499934509,
+              "primer_token_s": 3.9519175000023097,
+              "tokens_entrada": 434,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 26.535615399945527,
+              "latencia_s": 6.59967440017499,
+              "primer_token_s": 4.093367299996316,
+              "tokens_entrada": 420,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 25.684465900063515,
+              "latencia_s": 7.5833183999639004,
+              "primer_token_s": 3.8080062000080943,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 26.48469340009615,
+              "latencia_s": 7.102851199917495,
+              "primer_token_s": 3.852481700014323,
+              "tokens_entrada": 420,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 25.88324399990961,
+              "latencia_s": 7.705174900125712,
+              "primer_token_s": 3.8655416001565754,
+              "tokens_entrada": 411,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 26.540189299965277,
+              "latencia_s": 7.228094500023872,
+              "primer_token_s": 4.103288900107145,
+              "tokens_entrada": 413,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 26.97367740003392,
+              "latencia_s": 7.110186599893495,
+              "primer_token_s": 3.6828115999232978,
+              "tokens_entrada": 413,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 27.66074419999495,
+              "latencia_s": 6.455001699971035,
+              "primer_token_s": 3.6583465998992324,
+              "tokens_entrada": 417,
+              "tokens_salida": 55,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 25.884461299981922,
+              "latencia_s": 8.233364500105381,
+              "primer_token_s": 4.123383000027388,
+              "tokens_entrada": 413,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 28.089237099979073,
+              "latencia_s": 6.354226200142875,
+              "primer_token_s": 3.5972668000031263,
+              "tokens_entrada": 396,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 27.4606594000943,
+              "latencia_s": 7.280080099822953,
+              "primer_token_s": 3.5474961998406798,
+              "tokens_entrada": 409,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 27.79604779998772,
+              "latencia_s": 7.488678199937567,
+              "primer_token_s": 3.8119872000534087,
+              "tokens_entrada": 427,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 28.55617680004798,
+              "latencia_s": 7.215588599909097,
+              "primer_token_s": 3.552622599992901,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 28.686639900086448,
+              "latencia_s": 7.087962799938396,
+              "primer_token_s": 3.93567999987863,
+              "tokens_entrada": 419,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 29.81839710008353,
+              "latencia_s": 6.274332299828529,
+              "primer_token_s": 3.947516799904406,
+              "tokens_entrada": 423,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 29.13660870003514,
+              "latencia_s": 7.098756399936974,
+              "primer_token_s": 3.9013362999539822,
+              "tokens_entrada": 408,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 29.301819100044668,
+              "latencia_s": 7.073136699851602,
+              "primer_token_s": 3.9267627999652177,
+              "tokens_entrada": 408,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 28.741491599939764,
+              "latencia_s": 8.794936200138181,
+              "primer_token_s": 4.123460300033912,
+              "tokens_entrada": 415,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 30.39556060009636,
+              "latencia_s": 7.250388399930671,
+              "primer_token_s": 3.9817925998941064,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 28.94866400002502,
+              "latencia_s": 8.825605700025335,
+              "primer_token_s": 3.918474799953401,
+              "tokens_entrada": 416,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 30.175341800088063,
+              "latencia_s": 7.723754899809137,
+              "primer_token_s": 3.5900840000249445,
+              "tokens_entrada": 402,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 29.560787199996412,
+              "latencia_s": 10.23474540002644,
+              "primer_token_s": 3.8622948999982327,
+              "tokens_entrada": 425,
+              "tokens_salida": 88,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 31.18422030005604,
+              "latencia_s": 8.73044990003109,
+              "primer_token_s": 3.392867799848318,
+              "tokens_entrada": 417,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 30.339840499917045,
+              "latencia_s": 9.75523310014978,
+              "primer_token_s": 3.577146700117737,
+              "tokens_entrada": 438,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 30.913076099939644,
+              "latencia_s": 9.182186800055206,
+              "primer_token_s": 3.464665099978447,
+              "tokens_entrada": 417,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 30.390414000023156,
+              "latencia_s": 9.789866599952802,
+              "primer_token_s": 3.9680033999029547,
+              "tokens_entrada": 413,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 31.419308899901807,
+              "latencia_s": 9.045132500119507,
+              "primer_token_s": 3.4566613000351936,
+              "tokens_entrada": 412,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            }
+          ]
+        },
+        {
+          "resumen": {
+            "peticiones": 160,
+            "correctas": 160,
+            "errores": {},
+            "duracion_s": 41.024873699992895,
+            "peticiones_por_s": 3.9000729452587617,
+            "tokens_por_s": 258.91609265336604,
+            "primer_token_p50_s": 3.946161500061862,
+            "primer_token_p95_s": 4.462523440050427,
+            "latencia_p50_s": 7.47492420009803,
+            "latencia_p95_s": 9.039084845036268
+          },
+          "vram_max_mib": 4791.0,
+          "temperatura_max_c": 60.0,
+          "muestras": [
+            {
+              "t_s": 0.00016629998572170734,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 33.9
+            },
+            {
+              "t_s": 1.3572480999864638,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 28.43
+            },
+            {
+              "t_s": 2.5898422999307513,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.31
+            },
+            {
+              "t_s": 3.7016768001485616,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 42.77
+            },
+            {
+              "t_s": 4.802770500071347,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.6
+            },
+            {
+              "t_s": 5.9133848999626935,
+              "vram_mib": 4791.0,
+              "temperatura_c": 57.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 46.66
+            },
+            {
+              "t_s": 7.011411299929023,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 62.59
+            },
+            {
+              "t_s": 8.127462900010869,
+              "vram_mib": 4791.0,
+              "temperatura_c": 57.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 47.58
+            },
+            {
+              "t_s": 9.228602200048044,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 48.66
+            },
+            {
+              "t_s": 10.335731799947098,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 53.81
+            },
+            {
+              "t_s": 11.422567100031301,
+              "vram_mib": 4791.0,
+              "temperatura_c": 56.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 34.63
+            },
+            {
+              "t_s": 12.538320499937981,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.98
+            },
+            {
+              "t_s": 13.636058799922466,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 55.47
+            },
+            {
+              "t_s": 14.753685400122777,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 54.04
+            },
+            {
+              "t_s": 15.853135599987581,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 45.13
+            },
+            {
+              "t_s": 16.96561160008423,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 49.86
+            },
+            {
+              "t_s": 18.05988180008717,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 56.67
+            },
+            {
+              "t_s": 19.173975999932736,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 47.35
+            },
+            {
+              "t_s": 20.287743200082332,
+              "vram_mib": 4791.0,
+              "temperatura_c": 60.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 48.17
+            },
+            {
+              "t_s": 21.401147400029004,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 23.4
+            },
+            {
+              "t_s": 22.500850500073284,
+              "vram_mib": 4791.0,
+              "temperatura_c": 57.0,
+              "frecuencia_mhz": 2595.0,
+              "consumo_w": 66.16
+            },
+            {
+              "t_s": 23.61795280012302,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 52.77
+            },
+            {
+              "t_s": 24.71607690001838,
+              "vram_mib": 4791.0,
+              "temperatura_c": 57.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 50.25
+            },
+            {
+              "t_s": 25.829417400062084,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 63.05
+            },
+            {
+              "t_s": 26.926297100028023,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 52.41
+            },
+            {
+              "t_s": 28.0397220000159,
+              "vram_mib": 4791.0,
+              "temperatura_c": 57.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 47.94
+            },
+            {
+              "t_s": 29.143934899941087,
+              "vram_mib": 4791.0,
+              "temperatura_c": 59.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 55.11
+            },
+            {
+              "t_s": 30.265128300059587,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 50.15
+            },
+            {
+              "t_s": 31.35939719993621,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 51.44
+            },
+            {
+              "t_s": 32.473304900107905,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 51.21
+            },
+            {
+              "t_s": 33.57207400002517,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 51.79
+            },
+            {
+              "t_s": 34.68740350008011,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 48.97
+            },
+            {
+              "t_s": 35.78756249998696,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 54.06
+            },
+            {
+              "t_s": 36.90498979995027,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 52.14
+            },
+            {
+              "t_s": 38.008419200079516,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 57.02
+            },
+            {
+              "t_s": 39.12709329999052,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 57.03
+            },
+            {
+              "t_s": 40.22910110000521,
+              "vram_mib": 4791.0,
+              "temperatura_c": 58.0,
+              "frecuencia_mhz": 2610.0,
+              "consumo_w": 57.28
+            }
+          ],
+          "peticiones": [
+            {
+              "id_alerta": "E04",
+              "inicio_s": 0.0011291999835520983,
+              "latencia_s": 2.883029199903831,
+              "primer_token_s": 1.2712125999387354,
+              "tokens_entrada": 431,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 0.00019569997675716877,
+              "latencia_s": 3.1834362000226974,
+              "primer_token_s": 1.0787700000219047,
+              "tokens_entrada": 441,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 0.0014249999076128006,
+              "latencia_s": 3.325575599912554,
+              "primer_token_s": 1.0557613000273705,
+              "tokens_entrada": 418,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 0.0013281998690217733,
+              "latencia_s": 3.3383991001173854,
+              "primer_token_s": 1.0892417000140995,
+              "tokens_entrada": 422,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 0.0024071999359875917,
+              "latencia_s": 3.5739257999230176,
+              "primer_token_s": 0.8283220001030713,
+              "tokens_entrada": 419,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 0.004686199827119708,
+              "latencia_s": 3.5761411001440138,
+              "primer_token_s": 1.255490900017321,
+              "tokens_entrada": 407,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 0.0016587998252362013,
+              "latencia_s": 3.750928900204599,
+              "primer_token_s": 0.8400419000536203,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 0.002502799965441227,
+              "latencia_s": 3.9434179000090808,
+              "primer_token_s": 0.8395340000279248,
+              "tokens_entrada": 419,
+              "tokens_salida": 68,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 0.0010161998216062784,
+              "latencia_s": 4.126954500097781,
+              "primer_token_s": 0.8185496001970023,
+              "tokens_entrada": 421,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 0.004855899838730693,
+              "latencia_s": 4.127024400047958,
+              "primer_token_s": 1.2551661001052707,
+              "tokens_entrada": 416,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 0.003067599842324853,
+              "latencia_s": 4.200496000004932,
+              "primer_token_s": 0.8056099000386894,
+              "tokens_entrada": 433,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 0.003342099953442812,
+              "latencia_s": 4.6084869999904186,
+              "primer_token_s": 1.2564723999239504,
+              "tokens_entrada": 416,
+              "tokens_salida": 77,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 0.001550799934193492,
+              "latencia_s": 4.66472620004788,
+              "primer_token_s": 1.0769778001122177,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 0.0026016999036073685,
+              "latencia_s": 4.664933799998835,
+              "primer_token_s": 1.0881918999366462,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 0.0036734999157488346,
+              "latencia_s": 5.082363500026986,
+              "primer_token_s": 1.255931100109592,
+              "tokens_entrada": 437,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 0.0023133999202400446,
+              "latencia_s": 5.447956500109285,
+              "primer_token_s": 1.3417704000603408,
+              "tokens_entrada": 424,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 0.004508399870246649,
+              "latencia_s": 6.285466900095344,
+              "primer_token_s": 3.334511399967596,
+              "tokens_entrada": 399,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 0.0008723998907953501,
+              "latencia_s": 6.425424200017005,
+              "primer_token_s": 3.5103359001223,
+              "tokens_entrada": 416,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 0.0027474998496472836,
+              "latencia_s": 6.560906199971214,
+              "primer_token_s": 3.0157082001678646,
+              "tokens_entrada": 420,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 0.003175299847498536,
+              "latencia_s": 6.610270400065929,
+              "primer_token_s": 3.7488181001972407,
+              "tokens_entrada": 412,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 0.0012284999247640371,
+              "latencia_s": 6.612962499959394,
+              "primer_token_s": 3.845305500086397,
+              "tokens_entrada": 406,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 0.003927299985662103,
+              "latencia_s": 7.06633389997296,
+              "primer_token_s": 3.7519890998955816,
+              "tokens_entrada": 412,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 0.0019524998497217894,
+              "latencia_s": 7.257378600072116,
+              "primer_token_s": 3.5087574999779463,
+              "tokens_entrada": 412,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 0.00413049990311265,
+              "latencia_s": 7.621707099955529,
+              "primer_token_s": 4.438054000027478,
+              "tokens_entrada": 401,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 0.0017603000160306692,
+              "latencia_s": 7.709243099903688,
+              "primer_token_s": 4.443538199877366,
+              "tokens_entrada": 407,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 0.002962999977171421,
+              "latencia_s": 7.950278499862179,
+              "primer_token_s": 4.427970499964431,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 0.0021042998414486647,
+              "latencia_s": 7.953852200182155,
+              "primer_token_s": 4.902280100155622,
+              "tokens_entrada": 411,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 0.002213899977505207,
+              "latencia_s": 8.275575199862942,
+              "primer_token_s": 4.025901800021529,
+              "tokens_entrada": 415,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 0.003458600025624037,
+              "latencia_s": 8.443917099852115,
+              "primer_token_s": 4.915118699893355,
+              "tokens_entrada": 403,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 0.0043154999148100615,
+              "latencia_s": 8.713201500009745,
+              "primer_token_s": 5.604928100015968,
+              "tokens_entrada": 417,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 0.0028613999020308256,
+              "latencia_s": 8.853153300005943,
+              "primer_token_s": 4.9022991000674665,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 0.0018555999267846346,
+              "latencia_s": 8.855745000066236,
+              "primer_token_s": 5.219683999894187,
+              "tokens_entrada": 426,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 3.183718399843201,
+              "latencia_s": 5.908379500033334,
+              "primer_token_s": 3.3774813001509756,
+              "tokens_entrada": 395,
+              "tokens_salida": 43,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 3.3270536998752505,
+              "latencia_s": 6.048326099989936,
+              "primer_token_s": 3.508375700097531,
+              "tokens_entrada": 422,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 3.752665299922228,
+              "latencia_s": 6.3068643999286,
+              "primer_token_s": 3.6115435999818146,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 2.8842076999135315,
+              "latencia_s": 7.229077599942684,
+              "primer_token_s": 3.540854800026864,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 4.611885899910703,
+              "latencia_s": 5.793751599965617,
+              "primer_token_s": 3.798624600050971,
+              "tokens_entrada": 395,
+              "tokens_salida": 43,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 3.9459985999856144,
+              "latencia_s": 6.575417399872094,
+              "primer_token_s": 3.761287200031802,
+              "tokens_entrada": 394,
+              "tokens_salida": 55,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 3.576379899866879,
+              "latencia_s": 6.9504528001416475,
+              "primer_token_s": 3.2627465000841767,
+              "tokens_entrada": 410,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 3.3397792000323534,
+              "latencia_s": 7.365808599861339,
+              "primer_token_s": 3.4954014997929335,
+              "tokens_entrada": 420,
+              "tokens_salida": 75,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 3.5809020998422056,
+              "latencia_s": 7.130294800037518,
+              "primer_token_s": 3.693427300080657,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 4.1280350999441,
+              "latencia_s": 7.142512599937618,
+              "primer_token_s": 3.7307390000205487,
+              "tokens_entrada": 441,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 4.131939599988982,
+              "latencia_s": 7.311173900030553,
+              "primer_token_s": 4.029170699883252,
+              "tokens_entrada": 406,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 4.667580500012264,
+              "latencia_s": 7.022618099814281,
+              "primer_token_s": 4.203408599831164,
+              "tokens_entrada": 431,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 4.203652499942109,
+              "latencia_s": 7.578587800031528,
+              "primer_token_s": 3.9744909000582993,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 4.66634999983944,
+              "latencia_s": 7.1176405001897365,
+              "primer_token_s": 3.914820000063628,
+              "tokens_entrada": 416,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 5.08609090000391,
+              "latencia_s": 7.376718699932098,
+              "primer_token_s": 3.972012599930167,
+              "tokens_entrada": 412,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 5.450319099938497,
+              "latencia_s": 7.166258400073275,
+              "primer_token_s": 3.608153099892661,
+              "tokens_entrada": 420,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 6.290028600022197,
+              "latencia_s": 6.671430399874225,
+              "primer_token_s": 2.951711099827662,
+              "tokens_entrada": 421,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 6.563700899947435,
+              "latencia_s": 6.828299300046638,
+              "primer_token_s": 3.704026499995962,
+              "tokens_entrada": 399,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 6.426352699985728,
+              "latencia_s": 7.198903699871153,
+              "primer_token_s": 3.0437266998924315,
+              "tokens_entrada": 415,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 7.070340599864721,
+              "latencia_s": 6.787426100112498,
+              "primer_token_s": 3.634602200007066,
+              "tokens_entrada": 422,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 6.61422359989956,
+              "latencia_s": 7.406035900115967,
+              "primer_token_s": 3.653912200126797,
+              "tokens_entrada": 419,
+              "tokens_salida": 68,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 7.956004299921915,
+              "latencia_s": 6.414365699980408,
+              "primer_token_s": 3.565653200028464,
+              "tokens_entrada": 412,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 7.625887099886313,
+              "latencia_s": 6.7460692001041025,
+              "primer_token_s": 3.5595875999424607,
+              "tokens_entrada": 407,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 7.953292599879205,
+              "latencia_s": 6.612223600037396,
+              "primer_token_s": 3.458709300030023,
+              "tokens_entrada": 411,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 7.259413399966434,
+              "latencia_s": 7.307290300028399,
+              "primer_token_s": 3.4666462999302894,
+              "tokens_entrada": 412,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 6.613526699831709,
+              "latencia_s": 8.297646200051531,
+              "primer_token_s": 3.8743183000478894,
+              "tokens_entrada": 416,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 8.447428399929777,
+              "latencia_s": 6.755224799970165,
+              "primer_token_s": 3.5903849001042545,
+              "tokens_entrada": 419,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 7.711051299935207,
+              "latencia_s": 7.762841599993408,
+              "primer_token_s": 3.48979189991951,
+              "tokens_entrada": 437,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 8.71757430001162,
+              "latencia_s": 6.9926310000009835,
+              "primer_token_s": 3.321417700033635,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 8.277851899852976,
+              "latencia_s": 7.4876508000306785,
+              "primer_token_s": 3.507565600099042,
+              "tokens_entrada": 410,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 8.856067399960011,
+              "latencia_s": 7.358569300035015,
+              "primer_token_s": 3.759875199990347,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 9.092154399957508,
+              "latencia_s": 7.515400300035253,
+              "primer_token_s": 4.070757099892944,
+              "tokens_entrada": 407,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 8.857650300022215,
+              "latencia_s": 7.891244199825451,
+              "primer_token_s": 3.907963499892503,
+              "tokens_entrada": 403,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 10.113332399865612,
+              "latencia_s": 6.7744710999540985,
+              "primer_token_s": 3.870611400110647,
+              "tokens_entrada": 422,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 10.059604699956253,
+              "latencia_s": 7.582014600047842,
+              "primer_token_s": 3.666440000059083,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 10.521495799999684,
+              "latencia_s": 7.187436899868771,
+              "primer_token_s": 4.0061955999117345,
+              "tokens_entrada": 418,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 9.375434999819845,
+              "latencia_s": 8.52577990014106,
+              "primer_token_s": 4.151306300191209,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 11.44317390001379,
+              "latencia_s": 6.791054799919948,
+              "primer_token_s": 3.8972930000163615,
+              "tokens_entrada": 394,
+              "tokens_salida": 55,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 10.711287999991328,
+              "latencia_s": 7.529485299950466,
+              "primer_token_s": 4.131901900051162,
+              "tokens_entrada": 417,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 10.526887999847531,
+              "latencia_s": 7.996387800201774,
+              "primer_token_s": 3.9885713001713157,
+              "tokens_entrada": 416,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 11.270605799974874,
+              "latencia_s": 7.723491299897432,
+              "primer_token_s": 3.823815800016746,
+              "tokens_entrada": 420,
+              "tokens_salida": 75,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 10.705648300005123,
+              "latencia_s": 8.290777100017294,
+              "primer_token_s": 4.123263799818233,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 10.405683799879625,
+              "latencia_s": 8.66556330001913,
+              "primer_token_s": 3.797485100105405,
+              "tokens_entrada": 424,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 12.46287010004744,
+              "latencia_s": 7.058366799959913,
+              "primer_token_s": 4.040319699794054,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 11.782316299853846,
+              "latencia_s": 7.740724500035867,
+              "primer_token_s": 4.136550300056115,
+              "tokens_entrada": 401,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 11.690249199979007,
+              "latencia_s": 8.157532199984416,
+              "primer_token_s": 3.986712699988857,
+              "tokens_entrada": 433,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 11.78405090002343,
+              "latencia_s": 8.29767269990407,
+              "primer_token_s": 4.137073199963197,
+              "tokens_entrada": 426,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 13.392068999819458,
+              "latencia_s": 7.163196100154892,
+              "primer_token_s": 3.6493270001374185,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 12.961511499946937,
+              "latencia_s": 7.5968782000709325,
+              "primer_token_s": 3.9275996000505984,
+              "tokens_entrada": 419,
+              "tokens_salida": 68,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 12.61662649991922,
+              "latencia_s": 8.383601499954239,
+              "primer_token_s": 4.129921900108457,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 13.857816000003368,
+              "latencia_s": 7.326294200029224,
+              "primer_token_s": 3.997987600043416,
+              "tokens_entrada": 412,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 14.020311399828643,
+              "latencia_s": 7.462562200147659,
+              "primer_token_s": 4.066907500149682,
+              "tokens_entrada": 407,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 14.37043230002746,
+              "latencia_s": 7.50373369990848,
+              "primer_token_s": 4.116994999814779,
+              "tokens_entrada": 417,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 14.565572099993005,
+              "latencia_s": 7.3658270998857915,
+              "primer_token_s": 4.03360279998742,
+              "tokens_entrada": 419,
+              "tokens_salida": 63,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 14.372002999996766,
+              "latencia_s": 8.012745899846777,
+              "primer_token_s": 4.116713600000367,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 15.202715399907902,
+              "latencia_s": 7.257377400062978,
+              "primer_token_s": 4.253190299961716,
+              "tokens_entrada": 441,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 15.765553100034595,
+              "latencia_s": 6.695941400015727,
+              "primer_token_s": 4.2814249999355525,
+              "tokens_entrada": 431,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 13.625317099969834,
+              "latencia_s": 9.166522399988025,
+              "primer_token_s": 4.241543799871579,
+              "tokens_entrada": 437,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 16.748945999890566,
+              "latencia_s": 6.508631499949843,
+              "primer_token_s": 3.9880059000570327,
+              "tokens_entrada": 422,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 16.214703799923882,
+              "latencia_s": 7.098570300033316,
+              "primer_token_s": 4.018659200053662,
+              "tokens_entrada": 422,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 14.566753200022504,
+              "latencia_s": 9.034996799891815,
+              "primer_token_s": 4.875089299865067,
+              "tokens_entrada": 433,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 15.473941599950194,
+              "latencia_s": 8.3279003999196,
+              "primer_token_s": 4.295549599919468,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 14.911222399910912,
+              "latencia_s": 9.102336999960244,
+              "primer_token_s": 4.531040000030771,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 16.607610299950466,
+              "latencia_s": 7.794628999894485,
+              "primer_token_s": 4.126652899896726,
+              "tokens_entrada": 412,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 15.710262499982491,
+              "latencia_s": 9.038792500039563,
+              "primer_token_s": 4.070582899963483,
+              "tokens_entrada": 424,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 18.240824099862948,
+              "latencia_s": 6.815999699989334,
+              "primer_token_s": 4.494871700182557,
+              "tokens_entrada": 395,
+              "tokens_salida": 43,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 17.64167519984767,
+              "latencia_s": 7.651198300067335,
+              "primer_token_s": 3.636784000089392,
+              "tokens_entrada": 421,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 17.901266099885106,
+              "latencia_s": 7.531191400019452,
+              "primer_token_s": 4.2318184999749064,
+              "tokens_entrada": 399,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 16.887866099830717,
+              "latencia_s": 8.749225900042802,
+              "primer_token_s": 4.298175600124523,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 17.708981700008735,
+              "latencia_s": 7.981480099959299,
+              "primer_token_s": 3.923590499907732,
+              "tokens_entrada": 403,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 18.994147500023246,
+              "latencia_s": 7.122742199804634,
+              "primer_token_s": 3.7655758999753743,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 18.234277199953794,
+              "latencia_s": 8.014030700083822,
+              "primer_token_s": 3.8985965000465512,
+              "tokens_entrada": 426,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 18.523360999999568,
+              "latencia_s": 7.727387599879876,
+              "primer_token_s": 4.224417199846357,
+              "tokens_entrada": 401,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 19.52131489990279,
+              "latencia_s": 7.091895299963653,
+              "primer_token_s": 4.0173110999166965,
+              "tokens_entrada": 418,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 19.523104100022465,
+              "latencia_s": 7.120037899818271,
+              "primer_token_s": 4.20933480001986,
+              "tokens_entrada": 416,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 18.996512099867687,
+              "latencia_s": 7.918726900126785,
+              "primer_token_s": 3.9856062000617385,
+              "tokens_entrada": 410,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 19.84782989998348,
+              "latencia_s": 7.529498900054023,
+              "primer_token_s": 4.131068999879062,
+              "tokens_entrada": 420,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 19.071304499870166,
+              "latencia_s": 8.573217500001192,
+              "primer_token_s": 4.454153400147334,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 20.555317000020295,
+              "latencia_s": 7.48292290000245,
+              "primer_token_s": 4.029557299800217,
+              "tokens_entrada": 407,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 20.081781100016087,
+              "latencia_s": 8.159311099909246,
+              "primer_token_s": 4.126701399916783,
+              "tokens_entrada": 411,
+              "tokens_salida": 78,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 21.87422539992258,
+              "latencia_s": 6.766817300114781,
+              "primer_token_s": 3.9745372999459505,
+              "tokens_entrada": 394,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 21.000275400001556,
+              "latencia_s": 7.891119400039315,
+              "primer_token_s": 4.1922350998502225,
+              "tokens_entrada": 416,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 20.558490799972787,
+              "latencia_s": 8.540565100032836,
+              "primer_token_s": 4.331125099910423,
+              "tokens_entrada": 415,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 21.48305039992556,
+              "latencia_s": 7.665767000056803,
+              "primer_token_s": 4.0203557999338955,
+              "tokens_entrada": 412,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 22.384819600032642,
+              "latencia_s": 6.9988029999658465,
+              "primer_token_s": 3.8791872998699546,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 22.460152299841866,
+              "latencia_s": 6.974497500108555,
+              "primer_token_s": 3.976774400100112,
+              "tokens_entrada": 406,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 21.184163899859414,
+              "latencia_s": 8.489954400109127,
+              "primer_token_s": 4.248021700186655,
+              "tokens_entrada": 416,
+              "tokens_salida": 77,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M05",
+              "inicio_s": 22.791901499964297,
+              "latencia_s": 7.086150799877942,
+              "primer_token_s": 4.025375199969858,
+              "tokens_entrada": 419,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 21.931454499950632,
+              "latencia_s": 8.117258900078014,
+              "primer_token_s": 3.9184578000567853,
+              "tokens_entrada": 420,
+              "tokens_salida": 75,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P04",
+              "inicio_s": 23.257635599933565,
+              "latencia_s": 6.793957900023088,
+              "primer_token_s": 3.5624873000197113,
+              "tokens_entrada": 416,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A02",
+              "inicio_s": 22.461550599895418,
+              "latencia_s": 8.012366499984637,
+              "primer_token_s": 3.9888428000267595,
+              "tokens_entrada": 421,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P02",
+              "inicio_s": 23.31332049984485,
+              "latencia_s": 7.50831410009414,
+              "primer_token_s": 3.7962013001088053,
+              "tokens_entrada": 407,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M03",
+              "inicio_s": 24.013620299985632,
+              "latencia_s": 7.030921499943361,
+              "primer_token_s": 4.133341599954292,
+              "tokens_entrada": 422,
+              "tokens_salida": 52,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A03",
+              "inicio_s": 23.601811399916187,
+              "latencia_s": 7.625831699930131,
+              "primer_token_s": 3.9325928001198918,
+              "tokens_entrada": 401,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A07",
+              "inicio_s": 23.801899999845773,
+              "latencia_s": 7.9534897999837995,
+              "primer_token_s": 4.071650100173429,
+              "tokens_entrada": 433,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P03",
+              "inicio_s": 24.749104500049725,
+              "latencia_s": 7.231016299920157,
+              "primer_token_s": 4.038553899852559,
+              "tokens_entrada": 418,
+              "tokens_salida": 59,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D01",
+              "inicio_s": 24.40228749997914,
+              "latencia_s": 7.757160200038925,
+              "primer_token_s": 4.035124399932101,
+              "tokens_entrada": 403,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R01",
+              "inicio_s": 25.432512799976394,
+              "latencia_s": 6.9935339000076056,
+              "primer_token_s": 3.9160155998542905,
+              "tokens_entrada": 412,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M02",
+              "inicio_s": 25.292955299839377,
+              "latencia_s": 7.466925500193611,
+              "primer_token_s": 4.040295500075445,
+              "tokens_entrada": 412,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E05",
+              "inicio_s": 25.05687029985711,
+              "latencia_s": 7.785251999972388,
+              "primer_token_s": 3.9722882001660764,
+              "tokens_entrada": 416,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P06",
+              "inicio_s": 26.643198299920186,
+              "latencia_s": 6.2556251001078635,
+              "primer_token_s": 4.012758600059897,
+              "tokens_entrada": 422,
+              "tokens_salida": 47,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R03",
+              "inicio_s": 25.690547599922866,
+              "latencia_s": 7.560667000012472,
+              "primer_token_s": 3.920499600004405,
+              "tokens_entrada": 418,
+              "tokens_salida": 66,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A01",
+              "inicio_s": 25.63714349991642,
+              "latencia_s": 8.252412799978629,
+              "primer_token_s": 3.9597302000038326,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A06",
+              "inicio_s": 26.24835959984921,
+              "latencia_s": 7.694149600109085,
+              "primer_token_s": 3.7633811000268906,
+              "tokens_entrada": 410,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R04",
+              "inicio_s": 26.116946700029075,
+              "latencia_s": 8.106075000017881,
+              "primer_token_s": 3.7599976998753846,
+              "tokens_entrada": 414,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E02",
+              "inicio_s": 26.25079769990407,
+              "latencia_s": 8.16742580011487,
+              "primer_token_s": 4.019684300059453,
+              "tokens_entrada": 416,
+              "tokens_salida": 76,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F05",
+              "inicio_s": 26.613256299868226,
+              "latencia_s": 7.933462900109589,
+              "primer_token_s": 3.653903900180012,
+              "tokens_entrada": 412,
+              "tokens_salida": 79,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F04",
+              "inicio_s": 27.64457600004971,
+              "latencia_s": 6.958073899848387,
+              "primer_token_s": 3.7821467998437583,
+              "tokens_entrada": 406,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F07",
+              "inicio_s": 26.915301099885255,
+              "latencia_s": 8.059125400148332,
+              "primer_token_s": 3.99981170007959,
+              "tokens_entrada": 408,
+              "tokens_salida": 72,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M01",
+              "inicio_s": 27.377419400028884,
+              "latencia_s": 7.880612500011921,
+              "primer_token_s": 3.749226399930194,
+              "tokens_entrada": 404,
+              "tokens_salida": 71,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E03",
+              "inicio_s": 28.64109979989007,
+              "latencia_s": 6.962673499947414,
+              "primer_token_s": 3.7172229001298547,
+              "tokens_entrada": 441,
+              "tokens_salida": 57,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A05",
+              "inicio_s": 28.24116039997898,
+              "latencia_s": 7.629899800056592,
+              "primer_token_s": 3.884733699960634,
+              "tokens_entrada": 417,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M04",
+              "inicio_s": 28.03830529982224,
+              "latencia_s": 7.836650600191206,
+              "primer_token_s": 3.9072028000373393,
+              "tokens_entrada": 420,
+              "tokens_salida": 67,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A04",
+              "inicio_s": 29.383682699874043,
+              "latencia_s": 7.2795838001184165,
+              "primer_token_s": 3.833472500089556,
+              "tokens_entrada": 407,
+              "tokens_salida": 61,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P05",
+              "inicio_s": 29.099100299878046,
+              "latencia_s": 7.6356339999474585,
+              "primer_token_s": 3.7379189000930637,
+              "tokens_entrada": 419,
+              "tokens_salida": 64,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F03",
+              "inicio_s": 30.048785199876875,
+              "latencia_s": 6.758073500124738,
+              "primer_token_s": 4.363749700132757,
+              "tokens_entrada": 395,
+              "tokens_salida": 43,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "M06",
+              "inicio_s": 28.89143959991634,
+              "latencia_s": 8.008532300125808,
+              "primer_token_s": 3.67253140010871,
+              "tokens_entrada": 426,
+              "tokens_salida": 73,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D02",
+              "inicio_s": 29.674194099847227,
+              "latencia_s": 7.946710600052029,
+              "primer_token_s": 4.458276299992576,
+              "tokens_entrada": 407,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F01",
+              "inicio_s": 29.87811019993387,
+              "latencia_s": 7.743512900080532,
+              "primer_token_s": 4.270167399896309,
+              "tokens_entrada": 399,
+              "tokens_salida": 56,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "P01",
+              "inicio_s": 30.051642999984324,
+              "latencia_s": 8.145720900036395,
+              "primer_token_s": 4.460820900043473,
+              "tokens_entrada": 394,
+              "tokens_salida": 54,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R02",
+              "inicio_s": 29.434697799850255,
+              "latencia_s": 8.89035510015674,
+              "primer_token_s": 4.076250000158325,
+              "tokens_entrada": 419,
+              "tokens_salida": 74,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E04",
+              "inicio_s": 31.044606399955228,
+              "latencia_s": 7.708787299925461,
+              "primer_token_s": 4.14352190005593,
+              "tokens_entrada": 431,
+              "tokens_salida": 49,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "D03",
+              "inicio_s": 29.1488886999432,
+              "latencia_s": 10.346950100036338,
+              "primer_token_s": 4.063433700008318,
+              "tokens_entrada": 424,
+              "tokens_salida": 89,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F06",
+              "inicio_s": 30.47397659998387,
+              "latencia_s": 9.078577199950814,
+              "primer_token_s": 4.3226145000662655,
+              "tokens_entrada": 411,
+              "tokens_salida": 65,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "R05",
+              "inicio_s": 30.821684999857098,
+              "latencia_s": 9.057116999989375,
+              "primer_token_s": 3.9893698000814766,
+              "tokens_entrada": 412,
+              "tokens_salida": 70,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "E01",
+              "inicio_s": 31.227695599896833,
+              "latencia_s": 9.303681000135839,
+              "primer_token_s": 4.113317799987271,
+              "tokens_entrada": 420,
+              "tokens_salida": 75,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "F02",
+              "inicio_s": 31.755441199988127,
+              "latencia_s": 9.136086399899796,
+              "primer_token_s": 4.046980599872768,
+              "tokens_entrada": 415,
+              "tokens_salida": 81,
+              "error": null,
+              "detalle": null
+            },
+            {
+              "id_alerta": "A08",
+              "inicio_s": 31.98016669997014,
+              "latencia_s": 9.044639399973676,
+              "primer_token_s": 4.038929800037295,
+              "tokens_entrada": 437,
+              "tokens_salida": 83,
+              "error": null,
+              "detalle": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

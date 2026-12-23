@@ -1,0 +1,29 @@
+{
+  "tipo": "carga",
+  "completa": false,
+  "fecha": "2026-12-23T02:27:07+0100",
+  "entorno": {
+    "escenario": "ollama-paralelo",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "driver": "610.91",
+    "vram_total": "6141 MiB",
+    "sistema": "Windows-10-10.0.26300-SP0",
+    "procesador": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "version_motor": "0.40.25",
+    "imagen": "ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+    "parametros": null,
+    "variables": {
+      "LLAMA_ARG_FIT_TARGET": "256",
+      "OLLAMA_CONTEXT_LENGTH": "682",
+      "OLLAMA_HOST": "0.0.0.0:8000",
+      "OLLAMA_NO_CLOUD": "1",
+      "OLLAMA_NUM_PARALLEL": "18"
+    },
+    "modelo": "qwen3:1.7b-fp16",
+    "max_tokens_salida": 160,
+    "sha256_alertas": "4687a66b76c09a12ffebb123a361db9e09f894a65ad62b13fbfcfd8c6770c14e",
+    "sha256_instrucciones": "53052839d0feafc366fb82c5fea556bc557723311c29626d5425b4c5c41707ef"
+  },
+  "tiempo_maximo_s": 300,
+  "niveles": []
+}
