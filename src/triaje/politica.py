@@ -4,7 +4,6 @@ Ante la duda, se queda dentro. Un falso aviso solo cuesta usar el modelo
 propio; un dato que se escapa no se puede recuperar.
 """
 
-import ipaddress
 import os
 import re
 from collections.abc import Mapping
@@ -15,8 +14,14 @@ from triaje.texto import normalizar
 PROPIO = "propio"
 EXTERNO = "externo"
 
+# La alerta más larga del conjunto no llega a 300 caracteres. Con textos enormes
+# las expresiones regulares tardan demasiado, y quien ataca controla el texto.
+LONGITUD_MAXIMA = 4000
+
 IPV4 = re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)")
-POSIBLE_IPV6 = re.compile(r"(?<![\w:])[0-9A-Fa-f:]*:[0-9A-Fa-f:]+")
+# Toda IPv6 lleva "::" junto a un grupo o tiene los ocho grupos escritos. Se busca
+# en cualquier posición porque en los registros suele ir pegada: "src:2001:db8::1".
+IPV6 = re.compile(r"[0-9A-Fa-f]::|::[0-9A-Fa-f]|(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}")
 CORREO = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 # No se comprueba la letra: un DNI mal escrito sigue señalando a una persona.
@@ -28,12 +33,13 @@ DNI = re.compile(
 SECRETOS = (
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
-    re.compile(r"(?<!\w)sk-[A-Za-z0-9_-]{16,}"),
+    re.compile(r"(?<!\w)[sr]k[-_][A-Za-z0-9_-]{16,}"),
+    re.compile(r"xox[a-z]-[A-Za-z0-9-]{10,}"),
     re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]*"),
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"bearer\s+[\w.~+/-]{12,}", re.IGNORECASE),
     re.compile(
-        r"(?:password|passwd|contraseña|clave|token|secret|api[_-]?key)\s*[:=]\s*\S+",
+        r"(?:password|passwd|pwd|pass|contraseña|clave|token|secret|api[_-]?key)\s*[:=]\s*\S+",
         re.IGNORECASE,
     ),
     # Cadenas largas que mezclan letras y números: claves, hashes, sesiones.
@@ -69,23 +75,13 @@ def compilar_equipos(patrones) -> tuple[re.Pattern[str], ...]:
     return tuple(re.compile(patron, re.IGNORECASE) for patron in patrones)
 
 
-def _hay_ipv6(texto: str) -> bool:
-    # El patrón también encaja con horas como 10:32:15, por eso se valida después.
-    for candidato in POSIBLE_IPV6.findall(texto):
-        for variante in (candidato, candidato.rstrip(":")):
-            try:
-                ipaddress.IPv6Address(variante)
-            except ValueError:
-                continue
-            return True
-    return False
-
-
 def datos_sensibles(texto: str, equipos: tuple[re.Pattern[str], ...]) -> tuple[str, ...]:
-    """Devuelve qué tipos de dato sensible aparecen, nunca el dato en sí."""
+    """Devuelve por qué no puede salir el texto, nunca el dato en sí."""
     limpio = normalizar(texto)
+    if len(limpio) > LONGITUD_MAXIMA:
+        return ("demasiado_largo",)
     encontrados = []
-    if IPV4.search(limpio) or _hay_ipv6(limpio):
+    if IPV4.search(limpio) or IPV6.search(limpio):
         encontrados.append("ip")
     if CORREO.search(limpio):
         encontrados.append("correo")

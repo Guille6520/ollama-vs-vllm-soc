@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from triaje.modelos import GRAVES, cargar_alertas
-from triaje.politica import IPV4, POSIBLE_IPV6, Politica, datos_sensibles
+from triaje.politica import IPV4, Politica, datos_sensibles
 
 ALERTAS = cargar_alertas(Path(__file__).parents[1] / "datos" / "alertas.jsonl")
 
@@ -16,6 +16,7 @@ REDES = [
     ipaddress.ip_network(red)
     for red in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32")
 ]
+POSIBLE_IPV6 = re.compile(r"[0-9A-Fa-f:]*:[0-9A-Fa-f:]+")
 # Lo que va delante de la arroba es un usuario, no un dominio.
 DOMINIO = re.compile(r"\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b(?!@)", re.IGNORECASE)
 RESERVADO = re.compile(r"(?:^|\.)(?:example\.(?:com|org|net)|example|test|invalid)$")
